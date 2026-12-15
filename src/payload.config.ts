@@ -47,7 +47,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
-      titleSuffix: ' · Golden Plate Admin',
+      titleSuffix: ' · Suvarna Plate Admin',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/favicon.svg' }],
       robots: 'noindex, nofollow',
     },

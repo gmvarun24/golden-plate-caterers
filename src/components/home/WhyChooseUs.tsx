@@ -8,7 +8,7 @@ export function WhyChooseUs({ items }: { items: { title: string; body: string }[
         <div className="lg:col-span-5">
           <SectionHeading
             id="why-title"
-            eyebrow="Why Golden Plate"
+            eyebrow="Why Suvarna Plate"
             title={
               <>
                 Hospitality, <em className="text-accent-display italic">polished</em>

@@ -16,7 +16,7 @@ const serverSchema = z.object({
 
   // Email
   EMAIL_PROVIDER: z.enum(['console', 'resend', 'smtp']).default('console'),
-  EMAIL_FROM: z.string().default('Golden Plate Caterers <hello@example.com>'),
+  EMAIL_FROM: z.string().default('Suvarna Plate <hello@example.com>'),
   ADMIN_NOTIFY_EMAIL: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   SMTP_HOST: z.string().optional(),

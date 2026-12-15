@@ -1,7 +1,7 @@
 import { getBrand } from '@/lib/brand/get-brand'
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from '@/lib/og'
 
-export const alt = 'Golden Plate Caterers — event catering'
+export const alt = 'Suvarna Plate — event catering'
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 

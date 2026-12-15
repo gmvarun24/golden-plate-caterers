@@ -3,7 +3,7 @@
  * Colours are literal here on purpose: email clients don't support CSS variables.
  */
 import type { QuoteSnapshotV1 } from '../enquiry/snapshot'
-import { formatINR } from '../format/currency'
+import { formatINR, formatINRFrom } from '../format/currency'
 
 export type EnquiryEmailData = {
   brandName: string
@@ -47,7 +47,7 @@ function quoteTable(s: QuoteSnapshotV1): string {
     .join('')
   return `<h3 style="font-family:Georgia,serif;font-weight:normal;margin:24px 0 8px">${esc(s.package.title)}</h3>${menu}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;border-top:1px solid #E5D8C1">${lines}
-<tr><td style="padding:10px 0;border-top:1px solid #E5D8C1"><strong>Indicative total</strong></td><td align="right" style="padding:10px 0;border-top:1px solid #E5D8C1"><strong>${formatINR(s.total)}</strong></td></tr></table>
+<tr><td style="padding:10px 0;border-top:1px solid #E5D8C1"><strong>Estimated total</strong></td><td align="right" style="padding:10px 0;border-top:1px solid #E5D8C1"><strong>${formatINRFrom(s.total)}</strong></td></tr></table>
 <p style="color:#655A4B;font-size:13px">${esc(s.disclaimer)}</p>`
 }
 
@@ -64,7 +64,7 @@ ${d.snapshot ? quoteTable(d.snapshot) : '<p><em>General enquiry (no menu selecte
     d.email ? `Email: ${d.email}` : null,
     `Event: ${d.eventType ?? '—'} on ${d.eventDate}, ${d.guests} guests, ${d.area}`,
     d.notes ? `Notes: ${d.notes}` : null,
-    d.snapshot ? `Menu: ${d.snapshot.package.title} — indicative total ${formatINR(d.snapshot.total)}` : 'General enquiry',
+    d.snapshot ? `Menu: ${d.snapshot.package.title} — estimate ${formatINRFrom(d.snapshot.total)}` : 'General enquiry',
     `Admin: ${d.adminUrl}`,
   ]
     .filter(Boolean)

@@ -17,7 +17,7 @@ import { Stepper } from '@/components/ui/Stepper'
 import { track } from '@/lib/analytics'
 import { cn } from '@/lib/cn'
 import type { PublicPackage } from '@/lib/data/types'
-import { formatINR, formatINRNumber } from '@/lib/format/currency'
+import { formatINR, formatINRFrom, formatINRNumber } from '@/lib/format/currency'
 import { useMediaQuery } from '@/lib/hooks/use-media-query'
 import { calculateQuote, defaultSelection, type QuoteResult, type Selection } from '@/lib/pricing/calculate'
 import { safeStorage } from '@/lib/storage.client'
@@ -161,8 +161,8 @@ function CustomiserInner({
           </Field>
           {quote.tier && (
             <p className="text-sm text-text-muted sm:col-span-2">
-              At {formatINRNumber(selection.guests)} guests the base price is{' '}
-              <strong className="text-text">{formatINR(quote.tier.pricePerPlate)} per plate</strong>
+              At {formatINRNumber(selection.guests)} guests this menu starts{' '}
+              <strong className="text-text">{formatINRFrom(quote.tier.pricePerPlate)} per plate</strong>
               {pkg.tiers.length > 1 && ' — it drops as your guest list grows.'}
             </p>
           )}
@@ -266,8 +266,11 @@ function CustomiserInner({
       <div className="fixed inset-x-0 bottom-0 z-(--z-sticky) border-t border-border bg-surface-raised/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-overlay backdrop-blur-md lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="flex flex-col">
-            <span className="text-xs text-text-muted">Indicative total</span>
-            <AnimatedPrice value={quote.total} className="font-display text-2xl" />
+            <span className="text-xs text-text-muted">Estimate</span>
+            <span className="flex items-baseline gap-1.5">
+              <span className="text-sm text-text-muted">from</span>
+              <AnimatedPrice value={quote.total} className="font-display text-2xl" />
+            </span>
           </div>
           <Drawer
             side="bottom"
@@ -286,7 +289,7 @@ function CustomiserInner({
         open={enquiryOpen}
         onOpenChange={setEnquiryOpen}
         title="Send your enquiry"
-        description={`${pkg.title} · ${formatINRNumber(selection.guests)} guests · indicative ${formatINR(quote.total)}`}
+        description={`${pkg.title} · ${formatINRNumber(selection.guests)} guests · estimate ${formatINRFrom(quote.total)}`}
         className="lg:max-w-xl"
       >
         <EnquiryForm
@@ -345,11 +348,15 @@ function Summary({
         ))}
       </dl>
 
-      <div className="flex items-baseline justify-between gap-4 border-t border-border-accent pt-4">
-        <span className="text-sm text-text-muted">
-          Per plate <span className="tabular">{formatINR(quote.perPlate.total)}</span>
+      <div className="flex flex-col gap-1 border-t border-border-accent pt-4">
+        <span className="flex flex-wrap justify-between gap-x-4 text-sm text-text-muted">
+          <span>Estimated total</span>
+          <span className="tabular">{formatINRFrom(quote.perPlate.total)} per plate</span>
         </span>
-        <AnimatedPrice value={quote.total} className="font-display text-4xl" />
+        <span className="flex items-baseline gap-1.5">
+          <span className="text-sm text-text-muted">from</span>
+          <AnimatedPrice value={quote.total} className="font-display text-4xl" />
+        </span>
       </div>
       <p className="text-xs text-text-muted">{disclaimer}</p>
 

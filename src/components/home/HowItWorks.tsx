@@ -1,27 +1,10 @@
 import { PinnedSteps } from './PinnedSteps'
 import { SectionHeading } from './SectionHeading'
 
-const STEPS = [
-  {
-    title: 'Browse',
-    body: 'Explore menus by occasion, cuisine, diet and budget — every price is shown per plate.',
-  },
-  {
-    title: 'Customise',
-    body: 'Choose dishes section by section, add live counters or staff, and watch your estimate update.',
-  },
-  {
-    title: 'Get your reference',
-    body: 'Send your selection and receive a quote reference like GPC-1026-0042 instantly.',
-  },
-  {
-    title: 'We call you',
-    body: 'Our team calls to fine-tune the menu and confirm the final price. No online payment, ever.',
-  },
-]
+const STEP_WORDS: Record<number, string> = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six' }
 
-/** "How it works" — four steps. (Phase 5 pins this section and ties progress to scroll.) */
-export function HowItWorks() {
+/** "How it works" — the steps from Site Settings. (Phase 5 pins this section and ties progress to scroll.) */
+export function HowItWorks({ steps }: { steps: { title: string; body: string }[] }) {
   return (
     <section
       id="how-it-works"
@@ -38,7 +21,7 @@ export function HowItWorks() {
                 From first look to <em className="text-accent-display italic">last plate</em>
               </>
             }
-            lead="Four simple steps. You are never asked to pay online."
+            lead={`${STEP_WORDS[steps.length] ?? steps.length} simple steps. You are never asked to pay online.`}
           />
           <div className="relative">
             {/* Gold progress line (desktop pinned scene fills it as you scroll) */}
@@ -49,7 +32,7 @@ export function HowItWorks() {
               />
             </div>
             <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-              {STEPS.map((step, i) => (
+              {steps.map((step, i) => (
                 <li
                   key={step.title}
                   data-step

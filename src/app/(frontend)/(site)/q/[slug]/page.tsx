@@ -13,7 +13,7 @@ import { cn } from '@/lib/cn'
 import { telHref, whatsappHref } from '@/lib/contact'
 import { getQuote } from '@/lib/data/quote'
 import { serverEnv } from '@/lib/env'
-import { formatINR, formatINRNumber } from '@/lib/format/currency'
+import { formatINR, formatINRFrom, formatINRNumber } from '@/lib/format/currency'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -38,9 +38,11 @@ export default async function QuotePage({ params }: Props) {
   const summary = [occasion, quote.guests ? `${formatINRNumber(quote.guests)} guests` : null, date].filter(Boolean).join(', ')
   const s = quote.snapshot
 
-  const waText = `Hi ${brand.name}, I'd like to discuss quote ${quote.referenceId} — ${summary}. ${url}`
+  // The same starting price the page shows, so the conversation starts from the same number.
+  const estimate = s ? `Estimate ${formatINRFrom(s.total)}.` : ''
+  const waText = [`Hi ${brand.name}, I'd like to discuss quote ${quote.referenceId} — ${summary}.`, estimate, url].filter(Boolean).join(' ')
   const mailSubject = `Quote ${quote.referenceId} – ${[occasion, date].filter(Boolean).join(', ')}`
-  const mailBody = `Hello ${brand.name},\n\nI'd like to discuss my quote ${quote.referenceId} (${summary}).\n\n${url}\n\nThank you,\n${quote.firstName}`
+  const mailBody = `Hello ${brand.name},\n\nI'd like to discuss my quote ${quote.referenceId} (${summary}).${estimate ? `\n${estimate}` : ''}\n\n${url}\n\nThank you,\n${quote.firstName}`
 
   return (
     <div className="container-content flex flex-col gap-12 pt-12 pb-(--spacing-section) md:pt-16 print:pt-0">
@@ -178,10 +180,13 @@ export default async function QuotePage({ params }: Props) {
               <tfoot>
                 <tr>
                   <th scope="row" colSpan={2} className="pt-4 text-left font-display text-2xl font-normal">
-                    Indicative total
-                    <span className="block font-body text-xs text-text-muted">{formatINR(s.perPlateTotal)} per plate{s.flatTotal ? ` + ${formatINR(s.flatTotal)} flat` : ''}</span>
+                    Estimated total
+                    <span className="block font-body text-xs text-text-muted">{formatINRFrom(s.perPlateTotal)} per plate{s.flatTotal ? ` + ${formatINR(s.flatTotal)} flat` : ''}</span>
                   </th>
-                  <td className="pt-4 text-right font-display text-4xl tabular">{formatINR(s.total)}</td>
+                  <td className="pt-4 text-right font-display text-4xl tabular">
+                    <span className="mr-1.5 font-body text-sm text-text-muted">from</span>
+                    {formatINR(s.total)}
+                  </td>
                 </tr>
               </tfoot>
             </table>

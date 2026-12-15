@@ -9,19 +9,19 @@ import { seededPayload } from './helpers'
 describe('reference ID sequence (atomic)', () => {
   it('never issues duplicates under concurrency', async () => {
     const payload = await seededPayload()
-    const ids = await Promise.all(Array.from({ length: 50 }, () => nextReferenceId(payload, 'GPC')))
+    const ids = await Promise.all(Array.from({ length: 50 }, () => nextReferenceId(payload, 'SVP')))
     expect(new Set(ids).size).toBe(50)
     const period = periodFor(new Date())
     const numbers = ids.map((id) => Number(id.split('-')[2])).sort((a, b) => a - b)
     // Contiguous block of 50
     expect(numbers.at(-1)! - numbers[0]! + 1).toBe(50)
-    expect(ids).toContain(formatReference('GPC', period, numbers[0]!))
+    expect(ids).toContain(formatReference('SVP', period, numbers[0]!))
   })
 
   it('starts each month at 0001', async () => {
     const payload = await seededPayload()
-    const id = await nextReferenceId(payload, 'GPC', new Date('2031-03-15T10:00:00+05:30'))
-    expect(id).toBe('GPC-0331-0001')
+    const id = await nextReferenceId(payload, 'SVP', new Date('2031-03-15T10:00:00+05:30'))
+    expect(id).toBe('SVP-0331-0001')
   })
 })
 

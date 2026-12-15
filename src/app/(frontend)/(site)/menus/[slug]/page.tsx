@@ -116,7 +116,7 @@ export default async function PackagePage({ params }: Props) {
                     Guests
                   </th>
                   <th scope="col" className="py-2 text-right font-normal">
-                    Per plate
+                    Per plate, from
                   </th>
                 </tr>
               </thead>
@@ -126,7 +126,10 @@ export default async function PackagePage({ params }: Props) {
                     <td className="py-2.5 tabular">
                       {formatINRNumber(t.minGuests)}–{formatINRNumber(t.maxGuests)}
                     </td>
-                    <td className="py-2.5 text-right font-medium tabular">{formatINR(t.pricePerPlate)}</td>
+                    <td className="py-2.5 text-right font-medium tabular">
+                      <span className="mr-1 text-xs font-normal text-text-muted">from</span>
+                      {formatINR(t.pricePerPlate)}
+                    </td>
                   </tr>
                 ))}
               </tbody>

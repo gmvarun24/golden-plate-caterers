@@ -9,7 +9,8 @@ async function main() {
   if (!url) throw new Error('DATABASE_URL is required')
   const db = new URL(url)
   const name = db.pathname.slice(1)
-  if (!name.includes('e2e')) throw new Error(`Refusing to reset "${name}" — e2e database names must contain "e2e".`)
+  if (!name.includes('e2e'))
+    throw new Error(`Refusing to reset "${name}" — e2e database names must contain "e2e".`)
   const admin = new URL(url)
   admin.pathname = '/postgres'
   const client = new pg.Client({ connectionString: admin.toString() })
@@ -24,6 +25,8 @@ async function main() {
   const { runSeed } = await import('./seed/index')
   const payload = await getPayload({ config })
   await runSeed(payload)
+  const { attachTestVendor } = await import('../tests/fixtures/vendor')
+  await attachTestVendor(payload)
   await payload.create({
     collection: 'users',
     data: { email: 'owner@e2e.local', password: 'e2e-owner-pass', name: 'E2E Owner', role: 'owner' },

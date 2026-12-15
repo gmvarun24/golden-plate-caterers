@@ -7,7 +7,13 @@ import { catalogHooks } from '@/hooks/revalidate'
 export const Cuisines: CollectionConfig = {
   slug: 'cuisines',
   defaultSort: 'displayOrder',
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'slug', 'displayOrder'], group: 'Catalogue' },
+  admin: {
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'slug', 'displayOrder'],
+    group: 'Catalogue',
+    description:
+      'Cuisine filters on the menus page (South Indian, Coastal…). Lower display order shows first.',
+  },
   access: { read: isAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
   hooks: catalogHooks,
   fields: [

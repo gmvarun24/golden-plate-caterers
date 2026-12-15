@@ -1,4 +1,4 @@
-# Golden Plate — Design System
+# Suvarna Plate — Design System
 
 The look of the site is driven entirely by **design tokens** in [`src/styles/tokens.css`](src/styles/tokens.css).
 Components never use raw colour values; they use semantic tokens through Tailwind utilities

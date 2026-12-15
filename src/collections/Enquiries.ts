@@ -19,7 +19,8 @@ const exportCsv: PayloadHandler = async (req) => {
     overrideAccess: true,
     req,
   })
-  const name = (v: unknown) => (v && typeof v === 'object' && 'name' in v ? String((v as { name: unknown }).name) : '')
+  const name = (v: unknown) =>
+    v && typeof v === 'object' && 'name' in v ? String((v as { name: unknown }).name) : ''
   const rows = docs.map((e) => [
     e.referenceId,
     e.status,
@@ -39,7 +40,24 @@ const exportCsv: PayloadHandler = async (req) => {
     e.internalNotes,
   ])
   const csv = toCsv(
-    ['Reference', 'Status', 'Created', 'Name', 'Phone', 'Email', 'Occasion', 'Event date', 'Area', 'Guests', 'Menu', 'Estimate (INR)', 'Assigned to', 'UTM source', 'UTM campaign', 'Internal notes'],
+    [
+      'Reference',
+      'Status',
+      'Created',
+      'Name',
+      'Phone',
+      'Email',
+      'Occasion',
+      'Event date',
+      'Area',
+      'Guests',
+      'Menu',
+      'Estimate (INR)',
+      'Assigned to',
+      'UTM source',
+      'UTM campaign',
+      'Internal notes',
+    ],
     rows,
   )
   const date = new Date().toISOString().slice(0, 10)
@@ -61,10 +79,21 @@ export const Enquiries: CollectionConfig = {
   defaultSort: '-createdAt',
   admin: {
     useAsTitle: 'referenceId',
-    defaultColumns: ['referenceId', 'customerName', 'phoneE164', 'eventType', 'eventDate', 'guestCount', 'status', 'createdAt'],
+    defaultColumns: [
+      'referenceId',
+      'customerName',
+      'phoneE164',
+      'eventType',
+      'eventDate',
+      'guestCount',
+      'status',
+      'createdAt',
+    ],
     // Search box matches reference ID and phone number (plus name).
     listSearchableFields: ['referenceId', 'phoneE164', 'customerName'],
     group: 'Enquiries',
+    description:
+      'Every enquiry sent from the site, newest first. Open one to see the chosen menu, call the customer and update its status.',
     pagination: { defaultLimit: 50 },
     components: { beforeListTable: ['@/components/admin/ExportCsvButton#ExportCsvButton'] },
   },
@@ -127,7 +156,11 @@ export const Enquiries: CollectionConfig = {
           type: 'row',
           fields: [
             { name: 'consent', type: 'checkbox', required: true, admin: { readOnly: true } },
-            { name: 'consentAt', type: 'date', admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } } },
+            {
+              name: 'consentAt',
+              type: 'date',
+              admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
+            },
           ],
         },
       ],
@@ -140,7 +173,12 @@ export const Enquiries: CollectionConfig = {
           type: 'row',
           fields: [
             { name: 'eventType', type: 'relationship', relationTo: 'event-types' },
-            { name: 'eventDate', type: 'date', index: true, admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } } },
+            {
+              name: 'eventDate',
+              type: 'date',
+              index: true,
+              admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } },
+            },
             { name: 'guestCount', type: 'number', min: 1 },
           ],
         },
@@ -202,6 +240,10 @@ export const Enquiries: CollectionConfig = {
     },
     // Sidebar: internal workflow
     { name: 'assignedTo', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar' } },
-    { name: 'internalNotes', type: 'textarea', admin: { position: 'sidebar', description: 'Never shown to the customer.' } },
+    {
+      name: 'internalNotes',
+      type: 'textarea',
+      admin: { position: 'sidebar', description: 'Never shown to the customer.' },
+    },
   ],
 }

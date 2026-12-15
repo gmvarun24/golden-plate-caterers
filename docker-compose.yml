@@ -1,4 +1,4 @@
-# Local development database for Golden Plate Caterers.
+# Local development database for Suvarna Plate.
 # Start:  npm run db:up      Stop: npm run db:down      (data persists in the `pgdata` volume)
 services:
   postgres:

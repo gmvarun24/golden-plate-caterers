@@ -11,6 +11,11 @@ const inr = new Intl.NumberFormat('en-IN', {
 
 const grouped = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 })
 
+/** "from ₹1,50,000": every customer-facing price is a starting price, never a fixed one. */
+export function formatINRFrom(amount: number): string {
+  return `from ${formatINR(amount)}`
+}
+
 /** "₹1,50,000" */
 export function formatINR(amount: number): string {
   return inr.format(Math.round(amount))

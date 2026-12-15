@@ -22,15 +22,15 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-(--z-header) border-b border-border/70 bg-bg pt-[env(safe-area-inset-top)] lg:bg-bg/95 lg:backdrop-blur-md lg:supports-[backdrop-filter]:bg-bg/80">
       <div className="container-wide flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <NextLink href="/" aria-label={`${brand.name} — home`} className="shrink-0 rounded-sm">
-          <Logo className="hidden h-11 sm:inline-block" title={brand.name} />
+          <Logo className="hidden h-12 sm:inline-block xl:h-14" title={brand.name} />
           <span className="flex items-center gap-2 sm:hidden">
-            <LogoMark className="size-8" />
+            <LogoMark className="size-11" />
             <span className="font-display text-xl">{brand.shortName}</span>
           </span>
         </NextLink>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-sm font-medium">
+          <ul className="flex items-center gap-6 text-sm font-medium whitespace-nowrap xl:gap-8">
             {PRIMARY_NAV.map((item) => (
               <li key={item.href}>
                 <Link variant="nav" href={item.href}>

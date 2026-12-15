@@ -58,13 +58,11 @@ export function PackageCard({ pkg, guests, priority, headingLevel = 'h3' }: Prop
         </CardBody>
         <CardFooter>
           <div className="flex flex-col">
-            {atGuests ? (
-              <Price amount={atGuests} per="plate" prefix={`for ${formatINRNumber(guests!)} guests`} />
-            ) : (
-              <Price amount={pkg.priceFrom} per="plate" prefix="from" />
-            )}
+            <Price amount={atGuests ?? pkg.priceFrom} per="plate" prefix="from" />
             <span className="text-xs text-text-muted">
-              {formatINRNumber(pkg.minGuests)}–{formatINRNumber(pkg.maxGuests)} guests
+              {atGuests
+                ? `for ${formatINRNumber(guests!)} guests`
+                : `${formatINRNumber(pkg.minGuests)}–${formatINRNumber(pkg.maxGuests)} guests`}
             </span>
           </div>
           <span

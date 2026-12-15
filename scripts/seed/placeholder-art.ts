@@ -6,10 +6,26 @@
 import sharp from 'sharp'
 
 const PALETTES = {
-  gold: { bg: ['#2C241C', '#16120E'], rim: '#C9A24B', bowls: ['#E39B3A', '#F0DFB4', '#B8432F', '#8DA47E', '#E2C27A'] },
-  leaf: { bg: ['#2F5D46', '#1B3A2B'], rim: '#E2C27A', bowls: ['#F1E9DA', '#E39B3A', '#C9A24B', '#8DA47E', '#F8F3EA'] },
-  chili: { bg: ['#3A1C14', '#1E1913'], rim: '#C9A24B', bowls: ['#B8432F', '#E39B3A', '#F0DFB4', '#8A2E1F', '#E2C27A'] },
-  saffron: { bg: ['#5A3A12', '#2C241C'], rim: '#F0DFB4', bowls: ['#E39B3A', '#F8F3EA', '#8DA47E', '#C9A24B', '#B8432F'] },
+  gold: {
+    bg: ['#2C241C', '#16120E'],
+    rim: '#C9A24B',
+    bowls: ['#E39B3A', '#F0DFB4', '#B8432F', '#8DA47E', '#E2C27A'],
+  },
+  leaf: {
+    bg: ['#2F5D46', '#1B3A2B'],
+    rim: '#E2C27A',
+    bowls: ['#F1E9DA', '#E39B3A', '#C9A24B', '#8DA47E', '#F8F3EA'],
+  },
+  chili: {
+    bg: ['#3A1C14', '#1E1913'],
+    rim: '#C9A24B',
+    bowls: ['#B8432F', '#E39B3A', '#F0DFB4', '#8A2E1F', '#E2C27A'],
+  },
+  saffron: {
+    bg: ['#5A3A12', '#2C241C'],
+    rim: '#F0DFB4',
+    bowls: ['#E39B3A', '#F8F3EA', '#8DA47E', '#C9A24B', '#B8432F'],
+  },
 } as const
 export type ArtPalette = keyof typeof PALETTES
 
@@ -26,7 +42,12 @@ function rng(seed: string) {
   }
 }
 
-export async function placeholderArt(key: string, palette: ArtPalette, width = 1600, height = 1100): Promise<Buffer> {
+export async function placeholderArt(
+  key: string,
+  palette: ArtPalette,
+  width = 1600,
+  height = 1100,
+): Promise<Buffer> {
   const p = PALETTES[palette]
   const r = rng(key)
   const cx = width * (0.42 + r() * 0.16)
