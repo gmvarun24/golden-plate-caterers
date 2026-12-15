@@ -6,7 +6,7 @@ import { mergeBrand } from '@/lib/brand/merge-brand'
 describe('brand config', () => {
   it('defaults are valid', () => {
     expect(brandSchema.safeParse(brandDefaults).success).toBe(true)
-    expect(brandDefaults.referencePrefix).toBe('GPC')
+    expect(brandDefaults.referencePrefix).toBe('SVP')
   })
 
   it('returns defaults when the global is empty', () => {

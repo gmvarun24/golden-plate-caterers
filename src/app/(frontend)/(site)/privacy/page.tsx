@@ -6,7 +6,7 @@ import { getBrand } from '@/lib/brand/get-brand'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How Golden Plate Caterers collects, uses and protects your personal data.',
+  description: 'How Suvarna Plate collects, uses and protects your personal data.',
   alternates: { canonical: '/privacy' },
 }
 

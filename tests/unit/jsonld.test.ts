@@ -15,7 +15,7 @@ describe('JSON-LD', () => {
   it('builds the business from brand settings only', () => {
     const b = businessJsonLd(brandDefaults, 'https://example.in', [{ slug: 'udupi', name: 'Udupi' }], '₹350–₹1,500')
     expect(b['@type']).toBe('FoodEstablishment')
-    expect(b.name).toBe('Golden Plate Caterers')
+    expect(b.name).toBe('Suvarna Plate')
     expect(b.servesCuisine).toEqual(['Udupi'])
   })
 

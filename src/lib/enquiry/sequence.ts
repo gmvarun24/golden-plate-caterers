@@ -8,7 +8,7 @@ import { formatReference, periodFor } from './reference'
 type Drizzle = { execute: (q: ReturnType<typeof sql>) => Promise<{ rows: Record<string, unknown>[] }> }
 
 /**
- * Next reference ID for this month, e.g. GPC-1026-0042.
+ * Next reference ID for this month, e.g. SVP-1026-0042.
  * The counter row is upserted and incremented in ONE statement, so concurrent submissions can
  * never receive the same number (Postgres serialises the conflicting row update).
  */

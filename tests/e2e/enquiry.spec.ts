@@ -8,27 +8,32 @@ test('browse, customise, enquire and land on the quote page', async ({ page, isM
   // Browse: filter menus by diet via the URL-synced filters
   await page.goto('/menus?diet=veg')
   await expect(page.getByRole('heading', { name: /menus?$/, level: 2 })).toBeVisible()
-  await page.getByRole('link', { name: 'Gruhapravesha Sattvik Sadya' }).click()
-  await expect(page).toHaveURL(/\/menus\/gruhapravesha-sattvik-sadya/)
+  await page.getByRole('link', { name: 'Wedding Morning Breakfast' }).click()
+  await expect(page).toHaveURL(/\/menus\/wedding-morning-breakfast/)
 
-  // Customise: 250 guests (₹480 tier), satisfy every section rule, add a per-plate add-on
+  // Customise: 250 guests (₹190 tier), swap a dish, add a per-plate add-on
   const guests = page.getByRole('spinbutton', { name: /number of guests/i })
   await guests.fill('250')
   await guests.press('Enter')
-  await expect(page.getByText(/₹480 per plate/)).toBeVisible()
+  await expect(page.getByText(/₹190 per plate/).first()).toBeVisible()
 
-  await page.getByRole('checkbox', { name: /Mysore Bonda/ }).click()
-  await page.getByRole('checkbox', { name: /Vegetable Sagu/ }).click()
-  await page.getByRole('checkbox', { name: /Live dosa counter/ }).click()
+  await page.getByRole('checkbox', { name: /Medu Vada/ }).click()
+  await page.getByRole('checkbox', { name: /Mulbagal Dosa/ }).click()
+  await page.getByRole('checkbox', { name: /Banana-leaf service/ }).click()
 
-  // ₹480 × 250 + ₹60 × 250 = ₹1,35,000
-  const summary = isMobile ? page.getByText('Indicative total').locator('..') : page.getByRole('complementary', { name: 'Price summary' })
-  await expect(summary).toContainText('₹1,35,000')
+  // ₹190 × 250 + ₹25 × 250 = ₹53,750
+  const summary = isMobile
+    ? page.getByText('Estimate', { exact: true }).locator('..')
+    : page.getByRole('complementary', { name: 'Price summary' })
+  await expect(summary).toContainText('₹53,750')
 
   // Open the enquiry form
   if (isMobile) {
     await page.getByRole('button', { name: /Review & send/ }).click()
-    await page.getByRole('dialog', { name: 'Your estimate' }).getByRole('button', { name: 'Send enquiry' }).click()
+    await page
+      .getByRole('dialog', { name: 'Your estimate' })
+      .getByRole('button', { name: 'Send enquiry' })
+      .click()
   } else {
     await summary.getByRole('button', { name: 'Send enquiry' }).click()
   }
@@ -46,11 +51,14 @@ test('browse, customise, enquire and land on the quote page', async ({ page, isM
   await form.getByRole('button', { name: /Send enquiry & get my reference/ }).click()
 
   // Quote page
-  await expect(page).toHaveURL(/\/q\/GPC-\d{4}-\d{4,}-[a-z2-9]{6}$/, { timeout: 30_000 })
-  const reference = await page.getByText(/^GPC-\d{4}-\d{4,}$/).first().textContent()
-  expect(reference).toMatch(/^GPC-\d{4}-\d{4,}$/)
+  await expect(page).toHaveURL(/\/q\/SVP-\d{4}-\d{4,}-[a-z2-9]{6}$/, { timeout: 30_000 })
+  const reference = await page
+    .getByText(/^SVP-\d{4}-\d{4,}$/)
+    .first()
+    .textContent()
+  expect(reference).toMatch(/^SVP-\d{4}-\d{4,}$/)
   await expect(page.getByText('Thank you, E2E')).toBeVisible()
-  await expect(page.getByText('₹1,35,000').first()).toBeVisible()
+  await expect(page.getByText('₹53,750').first()).toBeVisible()
   // Never shows the full phone number
   await expect(page.locator('body')).not.toContainText('91234 56789')
 
@@ -61,7 +69,9 @@ test('browse, customise, enquire and land on the quote page', async ({ page, isM
   await main.getByRole('button', { name: 'Email', exact: true }).click()
   const mail = await page.getByRole('menuitem', { name: 'Open email app' }).getAttribute('href')
   expect(decodeURIComponent(mail ?? '')).toContain(`Quote ${reference}`)
-  const gmail = new URL((await page.getByRole('menuitem', { name: 'Open in Gmail' }).getAttribute('href')) ?? '')
+  const gmail = new URL(
+    (await page.getByRole('menuitem', { name: 'Open in Gmail' }).getAttribute('href')) ?? '',
+  )
   expect(gmail.searchParams.get('su')).toContain(`Quote ${reference}`)
   await page.keyboard.press('Escape')
 

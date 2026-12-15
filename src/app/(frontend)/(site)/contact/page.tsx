@@ -11,7 +11,7 @@ import { getEventTypes, getPackage } from '@/lib/data/catalog'
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: 'Call, WhatsApp or email Golden Plate Caterers to plan catering for your event.',
+  description: 'Call, WhatsApp or email Suvarna Plate to plan catering for your event.',
   alternates: { canonical: '/contact' },
 }
 

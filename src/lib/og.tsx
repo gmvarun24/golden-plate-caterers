@@ -44,7 +44,7 @@ function loadFonts() {
 
 type OgProps = { eyebrow: string; title: string; subtitle?: string; footer?: string }
 
-export async function renderOgImage({ eyebrow, title, subtitle, footer = 'Golden Plate Caterers' }: OgProps) {
+export async function renderOgImage({ eyebrow, title, subtitle, footer = 'Suvarna Plate' }: OgProps) {
   const fonts = await loadFonts()
   // `*words*` → gold italic, like the site's headlines.
   const parts = title.split(/(\*[^*]+\*)/g).filter(Boolean)
@@ -62,18 +62,23 @@ export async function renderOgImage({ eyebrow, title, subtitle, footer = 'Golden
           position: 'relative',
         }}
       >
-        {/* The plate mark, large, bleeding off the right edge */}
-        <svg width="520" height="520" viewBox="0 0 64 64" style={{ position: 'absolute', right: -90, top: 55 }}>
+        {/* The arch-and-lotus mark, large, bleeding off the right edge */}
+        <svg width="560" height="560" viewBox="0 0 64 64" style={{ position: 'absolute', right: -110, top: 40 }}>
           <defs>
-            <linearGradient id="g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor={C.goldLight} />
-              <stop offset=".5" stopColor={C.gold} />
+            <linearGradient id="g" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor={C.champagne} />
+              <stop offset=".55" stopColor={C.goldLight} />
               <stop offset="1" stopColor={C.goldDeep} />
             </linearGradient>
           </defs>
-          <circle cx={MARK.c} cy={MARK.c} r={MARK.wellR} fill="none" stroke={C.gold} strokeWidth=".6" opacity=".45" />
-          <path d={MARK.g} fill="none" stroke="url(#g)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={MARK.highlight.cx} cy={MARK.highlight.cy} r="1.6" fill={C.champagne} />
+          <path d={MARK.archOuter} fill="none" stroke="url(#g)" strokeWidth="1.4" strokeLinecap="round" />
+          <path d={MARK.archInner} fill="none" stroke="url(#g)" strokeWidth="1" strokeLinecap="round" />
+          <path d={MARK.zigzag} fill="none" stroke="url(#g)" strokeWidth=".5" strokeLinejoin="round" opacity=".8" />
+          <path d={MARK.dots} fill="url(#g)" opacity=".8" />
+          <path d={MARK.lotusBack} fill={C.surface} stroke="url(#g)" strokeWidth=".7" strokeLinejoin="round" />
+          <path d={MARK.lotusMid} fill={C.surface} stroke="url(#g)" strokeWidth=".7" strokeLinejoin="round" />
+          <path d={MARK.lotusFront} fill={C.surface} stroke="url(#g)" strokeWidth=".7" strokeLinejoin="round" />
+          <path d={MARK.veins} fill="none" stroke="url(#g)" strokeWidth=".5" strokeLinecap="round" />
         </svg>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 760 }}>
           <div style={{ display: 'flex', fontSize: 22, letterSpacing: 5, textTransform: 'uppercase', color: C.goldLight }}>{eyebrow}</div>

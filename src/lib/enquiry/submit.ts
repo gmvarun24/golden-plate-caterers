@@ -9,6 +9,7 @@ import { getBrand } from '@/lib/brand/get-brand'
 import { getEventTypes, getPackage } from '@/lib/data/catalog'
 import { getSiteContent } from '@/lib/data/site'
 import { serverEnv } from '@/lib/env'
+import { formatINRFrom } from '@/lib/format/currency'
 import { getEmailProvider } from '@/lib/notify/email'
 import { adminEnquiryEmail, customerConfirmationEmail, type EnquiryEmailData } from '@/lib/notify/templates'
 import { getWhatsAppNotifier } from '@/lib/notify/whatsapp'
@@ -153,7 +154,7 @@ export async function submitEnquiry(raw: unknown): Promise<SubmitResult> {
     if (emailData.email) jobs.push(mailer.send({ to: emailData.email, ...customerConfirmationEmail(emailData) }))
     jobs.push(
       getWhatsAppNotifier().notify(
-        `New enquiry ${referenceId}: ${data.name}, ${emailData.phone}. ${event?.name ?? 'Event'} on ${emailData.eventDate}, ${data.guests} guests, ${data.area}.${snapshot ? ` ${snapshot.package.title}, est. ₹${snapshot.total.toLocaleString('en-IN')}.` : ''} ${emailData.adminUrl}`,
+        `New enquiry ${referenceId}: ${data.name}, ${emailData.phone}. ${event?.name ?? 'Event'} on ${emailData.eventDate}, ${data.guests} guests, ${data.area}.${snapshot ? ` ${snapshot.package.title}, estimate ${formatINRFrom(snapshot.total)}.` : ''} ${emailData.adminUrl}`,
       ),
     )
     const results = await Promise.allSettled(jobs)

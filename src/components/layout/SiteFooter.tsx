@@ -28,7 +28,7 @@ export async function SiteFooter() {
       <div className="container-wide grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="flex flex-col gap-5 md:col-span-4">
           <NextLink href="/" aria-label={`${brand.name} — home`} className="self-start">
-            <Logo className="h-11 w-auto" title={brand.name} />
+            <Logo className="h-14 w-auto md:h-16" title={brand.name} />
           </NextLink>
           <p className="max-w-xs font-display text-2xl leading-snug text-text">{brand.tagline}</p>
           <p className="text-sm text-text-muted">{brand.serviceArea}</p>

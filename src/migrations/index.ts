@@ -3,6 +3,8 @@ import * as migration_20261011_041156_catalogue_and_enquiries from './20261011_0
 import * as migration_20261011_043823_enquiry_flow from './20261011_043823_enquiry_flow'
 import * as migration_20261011_142912_media_storage_fields from './20261011_142912_media_storage_fields'
 import * as migration_20261011_173956_site_hero_image from './20261011_173956_site_hero_image'
+import * as migration_20261215_171712_site_copy_and_starting_prices from './20261215_171712_site_copy_and_starting_prices'
+import * as migration_20261215_190000_import_real_menus from './20261215_190000_import_real_menus'
 
 export const migrations = [
   {
@@ -29,5 +31,15 @@ export const migrations = [
     up: migration_20261011_173956_site_hero_image.up,
     down: migration_20261011_173956_site_hero_image.down,
     name: '20261011_173956_site_hero_image',
+  },
+  {
+    up: migration_20261215_171712_site_copy_and_starting_prices.up,
+    down: migration_20261215_171712_site_copy_and_starting_prices.down,
+    name: '20261215_171712_site_copy_and_starting_prices',
+  },
+  {
+    up: migration_20261215_190000_import_real_menus.up,
+    down: migration_20261215_190000_import_real_menus.down,
+    name: '20261215_190000_import_real_menus',
   },
 ]

@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-import { vendors } from '../../scripts/seed/data'
+import { VENDOR_STRINGS } from '../fixtures/vendor'
 
-/** Every identifying vendor string from the seed — none may ever reach a public response. */
-const FORBIDDEN: string[] = vendors.flatMap((v) => [v.name, v.code, v.contactPerson, v.phone, v.email])
+/** Every identifying string of the test partner kitchen — none may ever reach a public response. */
+const FORBIDDEN: string[] = VENDOR_STRINGS
 const FORBIDDEN_FIELDS = [/costPricePerPlate/, /"vendor"\s*:/]
 
 test('no vendor data in any public page, sitemap URL or anonymous API response', async ({ request }) => {
@@ -34,7 +34,13 @@ test('no vendor data in any public page, sitemap URL or anonymous API response',
 })
 
 test('catalogue and enquiry APIs are closed to anonymous users', async ({ request }) => {
-  for (const path of ['/api/packages', '/api/vendors', '/api/enquiries', '/api/users', '/api/enquiries/export.csv']) {
+  for (const path of [
+    '/api/packages',
+    '/api/vendors',
+    '/api/enquiries',
+    '/api/users',
+    '/api/enquiries/export.csv',
+  ]) {
     const res = await request.get(path)
     expect([401, 403], path).toContain(res.status())
   }

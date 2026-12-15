@@ -4,7 +4,7 @@ import { hasRole, isOwner } from '@/access/roles'
 
 /**
  * Partner caterers. INTERNAL ONLY — never exposed publicly, and invisible to staff.
- * The public brand is always Golden Plate.
+ * The public brand is always Suvarna Plate.
  */
 export const Vendors: CollectionConfig = {
   slug: 'vendors',

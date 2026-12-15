@@ -6,7 +6,7 @@ import { getBrand } from '@/lib/brand/get-brand'
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
-  description: 'Terms for using the Golden Plate Caterers website and requesting quotes.',
+  description: 'Terms for using the Suvarna Plate website and requesting quotes.',
   alternates: { canonical: '/terms' },
 }
 
@@ -30,7 +30,7 @@ export default async function TermsPage() {
         </p>
         <h2>Quote references</h2>
         <p>
-          Each enquiry receives a reference (for example GPC-1026-0042) and a private link. Anyone with that link can
+          Each enquiry receives a reference (for example SVP-1026-0042) and a private link. Anyone with that link can
           view the quote, so share it only with people you trust.
         </p>
         <h2>Menus and availability</h2>

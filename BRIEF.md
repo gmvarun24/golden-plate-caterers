@@ -1,4 +1,4 @@
-# Build "Golden Plate Caterers" — a premium event-catering showcase & enquiry platform (Bangalore)
+# Build "Suvarna Plate" — a premium event-catering showcase & enquiry platform (Bangalore)
 
 You are a senior full-stack engineer and award-level product designer. Build a production-quality web application for a new catering company. Work in phases (listed at the end). **Before writing code, produce a short plan (architecture, folder structure, data model, design tokens) and wait for my approval.** After each phase, stop, summarise what was built, and tell me how to run and verify it.
 
@@ -16,10 +16,10 @@ You are a senior full-stack engineer and award-level product designer. Build a p
 
 ## 2. Brand
 
-- **Name:** Golden Plate Caterers (short form for compact spaces: "Golden Plate"). Tagline: "Every occasion, served in gold."
+- **Name:** Suvarna Plate (also used as the short form). Tagline: "Every occasion, served in gold."
 - **Everything brand-related must be configurable from one place**, with no code changes elsewhere:
-  - `src/config/brand.ts` (or an admin "Brand Settings" global in the CMS, preferred): name, short name, tagline, logo (SVG for light + dark), favicon, phone, WhatsApp number, email, business hours, address/service area, social links, reference ID prefix (default `GPC`).
-- Create an original placeholder logo as SVG: an elegant wordmark ("Golden Plate" in the display serif, with "CATERERS" in small, widely tracked caps beneath) plus a simple mark — a thin gold circle (the plate) with a subtle inner ring and a small highlight arc suggesting shine. Provide a monochrome version and a version for each theme. Keep it in `public/brand/` so it can be swapped for a real one.
+  - `src/config/brand.ts` (or an admin "Brand Settings" global in the CMS, preferred): name, short name, tagline, logo (SVG for light + dark), favicon, phone, WhatsApp number, email, business hours, address/service area, social links, reference ID prefix (default `SVP`).
+- Create an original placeholder logo as SVG: an elegant wordmark ("Suvarna Plate" on one line in the display serif) plus a simple mark — a thin gold circle (the plate) with a subtle inner ring and a small highlight arc suggesting shine. Provide a monochrome version and a version for each theme. Keep it in `public/brand/` so it can be swapped for a real one.
 - The **gold plate** is the visual motif across the site: circular reveals, rings in loaders and the cursor, a slow gold sheen on hover, and a hero where a plate catches the light as you scroll. Use it with restraint so it reads luxurious, not gaudy.
 
 ---
@@ -50,7 +50,7 @@ Do **not** split into separate backend services. One monolith is enough at this 
 - **MenuItems**: name, description, diet tag, spice level, image, `isPremium`, `surchargePerPlate` (0 if standard), default-selected flag. Items belong to a section.
 - **AddOns** (per package, or global and reusable): name, description, image, pricing type `per_plate` | `flat`, price, category (live counter, beverages, service staff, decor, transport, banana-leaf service, …).
 - **Enquiries**:
-  - `referenceId` — unique, human-friendly, format `GPC-MMYY-NNNN` (e.g. `GPC-1026-0042`), generated server-side with a safe sequence (no collisions under concurrency).
+  - `referenceId` — unique, human-friendly, format `SVP-MMYY-NNNN` (e.g. `SVP-1026-0042`), generated server-side with a safe sequence (no collisions under concurrency).
   - Customer name, phone (Indian format validation, E.164 storage), optional email, event type, event date, area/locality in Bangalore, guest count, notes.
   - **Snapshot** — a JSON copy of the selected package, sections, chosen items, add-ons and every price line at the moment of submission, so later menu edits never change old quotes.
   - Estimated total, status (`new` | `contacted` | `negotiating` | `confirmed` | `completed` | `lost`), internal notes, assigned-to, timestamps, consent flag + timestamp, source (UTM params).
@@ -114,7 +114,7 @@ Build a small, consistent library in `src/components/ui` (Button variants, Link,
 ### 6.2 Scroll & page motion
 
 - Lenis smooth scrolling, synced with GSAP ScrollTrigger.
-- **Hero:** split-text reveal of the headline (line and word masks), a subtle parallax food image collage, and a slow ambient gradient/grain. Optional: a top-down golden plate where dishes drift into place around it as you scroll, and the gold rim catches the light.
+- **Hero:** split-text reveal of the headline (line and word masks), a subtle parallax food image collage, and a slow ambient gradient/grain. Optional: a top-down gold thali where dishes drift into place around it as you scroll, and the gold rim catches the light.
 - **Section reveals:** clip-path and mask reveals, staggered fades, image scale-on-scroll.
 - **Pinned storytelling section** "How it works" (Browse → Customise → Get your reference → We call you), with progress tied to scroll.
 - **Horizontal scroll gallery** of event types on desktop; becomes a swipeable carousel on mobile.
@@ -148,10 +148,10 @@ Build a small, consistent library in `src/components/ui` (Button variants, Link,
 6. **Quote confirmation & quote page** (`/q/[referenceId]`):
    - Big, clearly readable reference ID with a copy button.
    - Three contact actions:
-     - **WhatsApp:** `https://wa.me/<number>?text=` with a prefilled, URL-encoded message: "Hi Golden Plate Caterers, I'd like to discuss quote GPC-1026-0042 — Wedding Reception, 300 guests, 14 Dec 2026. <quote link>".
-     - **Call:** `tel:` link, with the text "Please mention your reference GPC-1026-0042".
-     - **Email:** `mailto:` with subject "Quote GPC-1026-0042 – Wedding Reception, 14 Dec 2026" and the quote link in the body.
-   - The quote page shows the full snapshot (menu, add-ons, price lines), is printable (print stylesheet), `noindex`, and uses a non-guessable URL (reference ID plus a short random token, e.g. `/q/GPC-1026-0042-k3f9`) so people can't enumerate other quotes. It shows the customer's first name only, never their full phone number.
+     - **WhatsApp:** `https://wa.me/<number>?text=` with a prefilled, URL-encoded message: "Hi Suvarna Plate, I'd like to discuss quote SVP-1026-0042 — Wedding Reception, 300 guests, 14 Dec 2026. <quote link>".
+     - **Call:** `tel:` link, with the text "Please mention your reference SVP-1026-0042".
+     - **Email:** `mailto:` with subject "Quote SVP-1026-0042 – Wedding Reception, 14 Dec 2026" and the quote link in the body.
+   - The quote page shows the full snapshot (menu, add-ons, price lines), is printable (print stylesheet), `noindex`, and uses a non-guessable URL (reference ID plus a short random token, e.g. `/q/SVP-1026-0042-k3f9`) so people can't enumerate other quotes. It shows the customer's first name only, never their full phone number.
    - Business hours shown near the contact actions.
 7. **About, Contact, FAQ, Privacy Policy, Terms** — the privacy policy is written with India's DPDP Act in mind (placeholder legal text clearly marked for review).
 8. **Global:** header with logo, nav, theme toggle and a "Call / WhatsApp" quick action; footer with phone, email, hours, service area and socials; a floating WhatsApp/call button on mobile; a custom 404 page with personality.

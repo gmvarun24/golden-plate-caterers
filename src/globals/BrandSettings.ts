@@ -40,11 +40,11 @@ export const BrandSettings: GlobalConfig = {
         {
           label: 'Identity',
           fields: [
-            { name: 'name', type: 'text', admin: { placeholder: 'Golden Plate Caterers' } },
+            { name: 'name', type: 'text', admin: { placeholder: 'Suvarna Plate' } },
             {
               name: 'shortName',
               type: 'text',
-              admin: { placeholder: 'Golden Plate', description: 'Used in compact spaces.' },
+              admin: { placeholder: 'Suvarna Plate', description: 'Used in compact spaces.' },
             },
             {
               name: 'tagline',
@@ -55,9 +55,9 @@ export const BrandSettings: GlobalConfig = {
               name: 'referencePrefix',
               type: 'text',
               admin: {
-                placeholder: 'GPC',
+                placeholder: 'SVP',
                 description:
-                  '2–5 capital letters. Used in enquiry reference IDs (e.g. GPC-1026-0042). Changing it only affects new enquiries.',
+                  '2–5 capital letters. Used in enquiry reference IDs (e.g. SVP-1026-0042). Changing it only affects new enquiries.',
               },
               validate: (value: string | null | undefined) =>
                 !value || /^[A-Z]{2,5}$/.test(value) || 'Use 2–5 capital letters (A–Z).',
@@ -91,7 +91,9 @@ export const BrandSettings: GlobalConfig = {
                 description: 'Country code + number, digits only (used for wa.me links).',
               },
               validate: (value: string | null | undefined) =>
-                !value || /^\d{10,15}$/.test(value) || 'Digits only, including country code (e.g. 919876543210).',
+                !value ||
+                /^\d{10,15}$/.test(value) ||
+                'Digits only, including country code (e.g. 919876543210).',
             },
             { name: 'email', type: 'email' },
             {

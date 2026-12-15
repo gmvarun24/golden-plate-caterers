@@ -81,7 +81,7 @@ export default async function DesignSystemPage() {
 
       <div className="container-wide flex flex-col gap-(--spacing-section) pt-16">
         <div className="flex max-w-3xl flex-col gap-4">
-          <p className="eyebrow text-accent">Golden Plate · Foundations</p>
+          <p className="eyebrow text-accent">Suvarna Plate · Foundations</p>
           <h1 className="text-display leading-tight tracking-display">
             Served <em className="text-accent-display">in gold</em>.
           </h1>

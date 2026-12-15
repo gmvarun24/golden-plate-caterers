@@ -1,5 +1,5 @@
-# Golden Plate Caterers — production image (single VPS deployment).
-# Build:  docker build -t golden-plate .
+# Suvarna Plate — production image (single VPS deployment).
+# Build:  docker build -t suvarna-plate .
 # Run:    see docker-compose.prod.yml
 
 FROM node:22-alpine AS base

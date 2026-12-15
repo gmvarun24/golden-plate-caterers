@@ -4,12 +4,21 @@ import { PlusIcon } from '@/components/ui/icons'
  * FAQ as native <details>/<summary>: keyboard and screen-reader accessible with zero JavaScript.
  * (The Radix-based <Accordion> remains in the UI kit for interactive cases.)
  */
-export function FaqList({ items, headingLevel = 'h3' }: { items: { question: string; answer: string }[]; headingLevel?: 'h2' | 'h3' }) {
+export function FaqList({
+  items,
+  headingLevel = 'h3',
+}: {
+  items: { question: string; answer: string }[]
+  headingLevel?: 'h2' | 'h3'
+}) {
   const Heading = headingLevel
   return (
     <div className="border-t border-border">
       {items.map((f) => (
-        <details key={f.question} className="group border-b border-border [&_summary::-webkit-details-marker]:hidden">
+        <details
+          key={f.question}
+          className="group border-b border-border [&_summary::-webkit-details-marker]:hidden"
+        >
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-text transition-colors hover:text-accent">
             <Heading className="font-body text-lg font-medium tracking-normal">{f.question}</Heading>
             <span

@@ -37,7 +37,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function OccasionPage({ params }: Props) {
   const { slug } = await params
-  const [event, packages, brand, site] = await Promise.all([getEventType(slug), getPackagesForEvent(slug), getBrand(), getSiteContent()])
+  const [event, packages, brand, site] = await Promise.all([
+    getEventType(slug),
+    getPackagesForEvent(slug),
+    getBrand(),
+    getSiteContent(),
+  ])
   if (!event) notFound()
   const from = packages.length ? Math.min(...packages.map((p) => p.priceFrom)) : null
 
@@ -52,9 +57,16 @@ export default async function OccasionPage({ params }: Props) {
       <section aria-labelledby="occasion-title" className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <MediaImage image={event.image} variant="hero" sizes="100vw" priority />
-          <div aria-hidden="true" data-theme="dark" className="absolute inset-0 !bg-transparent bg-[linear-gradient(to_top,var(--color-bg)_10%,transparent_75%)]" />
+          <div
+            aria-hidden="true"
+            data-theme="dark"
+            className="absolute inset-0 !bg-transparent bg-[linear-gradient(to_top,var(--color-bg)_10%,transparent_75%)]"
+          />
         </div>
-        <div data-theme="dark" className="container-wide flex min-h-[60svh] flex-col justify-end gap-5 !bg-transparent pt-32 pb-14 md:min-h-[70svh]">
+        <div
+          data-theme="dark"
+          className="container-wide flex min-h-[60svh] flex-col justify-end gap-5 !bg-transparent pt-32 pb-14 md:min-h-[70svh]"
+        >
           <p className="eyebrow text-accent">{event.tagline || 'Occasion'}</p>
           <h1 id="occasion-title" className="max-w-4xl text-display leading-[0.95] tracking-display">
             <SplitText text={`${plainName(event.name)} *catering*`} mode="load" />
@@ -94,7 +106,7 @@ export default async function OccasionPage({ params }: Props) {
         </div>
       </section>
 
-      <HowItWorks />
+      <HowItWorks steps={site.howItWorks} />
       <ContactCta brand={brand} headline={site.finalCta.headline} body={site.finalCta.body} />
     </>
   )

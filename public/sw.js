@@ -1,4 +1,4 @@
-/* Golden Plate service worker: makes the installed app open instantly and survive a dropped
+/* Suvarna Plate service worker: makes the installed app open instantly and survive a dropped
  * connection. Registered in production only (src/components/pwa/ServiceWorker.tsx).
  *
  * Strategy

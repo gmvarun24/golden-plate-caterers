@@ -4,8 +4,8 @@ import { formatReference, generateToken, parseQuoteSlug, periodFor, quoteSlug, t
 
 describe('reference IDs', () => {
   it('formats PREFIX-MMYY-NNNN', () => {
-    expect(formatReference('GPC', '1026', 42)).toBe('GPC-1026-0042')
-    expect(formatReference('GPC', '0127', 12345)).toBe('GPC-0127-12345')
+    expect(formatReference('SVP', '1026', 42)).toBe('SVP-1026-0042')
+    expect(formatReference('SVP', '0127', 12345)).toBe('SVP-0127-12345')
   })
 
   it('uses India time for the month', () => {
@@ -21,10 +21,10 @@ describe('reference IDs', () => {
   })
 
   it('round-trips quote slugs and rejects junk', () => {
-    expect(parseQuoteSlug(quoteSlug('GPC-1026-0042', 'k3f9xq'))).toEqual({ referenceId: 'GPC-1026-0042', token: 'k3f9xq' })
-    expect(parseQuoteSlug('gpc-1026-0042-K3F9XQ')).toEqual({ referenceId: 'GPC-1026-0042', token: 'k3f9xq' })
-    expect(parseQuoteSlug('GPC-1026-0042')).toBeNull()
-    expect(parseQuoteSlug('GPC-1026-0042-k3f9x0')).toBeNull() // "0" not in alphabet
+    expect(parseQuoteSlug(quoteSlug('SVP-1026-0042', 'k3f9xq'))).toEqual({ referenceId: 'SVP-1026-0042', token: 'k3f9xq' })
+    expect(parseQuoteSlug('svp-1026-0042-K3F9XQ')).toEqual({ referenceId: 'SVP-1026-0042', token: 'k3f9xq' })
+    expect(parseQuoteSlug('SVP-1026-0042')).toBeNull()
+    expect(parseQuoteSlug('SVP-1026-0042-k3f9x0')).toBeNull() // "0" not in alphabet
     expect(parseQuoteSlug('../../etc-passwd')).toBeNull()
     expect(parseQuoteSlug('%E0%A4%A')).toBeNull()
   })

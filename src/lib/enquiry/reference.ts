@@ -1,5 +1,5 @@
 /**
- * Reference IDs: PREFIX-MMYY-NNNN (e.g. GPC-1026-0042), month in India time. The sequence number
+ * Reference IDs: PREFIX-MMYY-NNNN (e.g. SVP-1026-0042), month in India time. The sequence number
  * comes from an atomic database counter (see sequence.ts); these helpers are pure.
  */
 import { randomInt, timingSafeEqual } from 'node:crypto'
@@ -29,12 +29,12 @@ export function generateToken(length = TOKEN_LENGTH): string {
   return out
 }
 
-/** Public quote path segment: "GPC-1026-0042-k3f9xq". */
+/** Public quote path segment: "SVP-1026-0042-k3f9xq". */
 export function quoteSlug(referenceId: string, token: string): string {
   return `${referenceId}-${token}`
 }
 
-/** Split "GPC-1026-0042-k3f9xq" into reference + token, or null if malformed. */
+/** Split "SVP-1026-0042-k3f9xq" into reference + token, or null if malformed. */
 export function parseQuoteSlug(slug: string): { referenceId: string; token: string } | null {
   let decoded: string
   try {

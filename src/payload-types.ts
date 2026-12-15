@@ -142,6 +142,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Every enquiry sent from the site, newest first. Open one to see the chosen menu, call the customer and update its status.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
  */
@@ -399,6 +401,8 @@ export interface Package {
   createdAt: string;
 }
 /**
+ * Cuisine filters on the menus page (South Indian, Coastal…). Lower display order shows first.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cuisines".
  */
@@ -1005,8 +1009,36 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * The numbered steps on the home and About pages. Drag to reorder.
+   */
+  howItWorks?:
+    | {
+        title: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
   finalCta?: {
     headline?: string | null;
+    body?: string | null;
+  };
+  about?: {
+    /**
+     * Small gold label above the title.
+     */
+    eyebrow?: string | null;
+    /**
+     * Wrap words in *asterisks* to set them in gold italics.
+     */
+    title?: string | null;
+    /**
+     * The opening sentence. {brand} is replaced with your brand name.
+     */
+    lead?: string | null;
+    /**
+     * Leave an empty line between paragraphs.
+     */
     body?: string | null;
   };
   faq?:
@@ -1016,6 +1048,17 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Leave off to show an “Unveiling soon” panel instead. Turn on once the quotes below are real customer reviews.
+   */
+  showTestimonials?: boolean | null;
+  /**
+   * Shown while testimonials are switched off.
+   */
+  testimonialsTeaser?: {
+    heading?: string | null;
+    body?: string | null;
+  };
   testimonials?:
     | {
         quote: string;
@@ -1055,7 +1098,7 @@ export interface BrandSetting {
   shortName?: string | null;
   tagline?: string | null;
   /**
-   * 2–5 capital letters. Used in enquiry reference IDs (e.g. GPC-1026-0042). Changing it only affects new enquiries.
+   * 2–5 capital letters. Used in enquiry reference IDs (e.g. SVP-1026-0042). Changing it only affects new enquiries.
    */
   referencePrefix?: string | null;
   logoLight?: (number | null) | Media;
@@ -1113,10 +1156,25 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         body?: T;
         id?: T;
       };
+  howItWorks?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
   finalCta?:
     | T
     | {
         headline?: T;
+        body?: T;
+      };
+  about?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
         body?: T;
       };
   faq?:
@@ -1125,6 +1183,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         question?: T;
         answer?: T;
         id?: T;
+      };
+  showTestimonials?: T;
+  testimonialsTeaser?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
       };
   testimonials?:
     | T

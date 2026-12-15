@@ -255,7 +255,7 @@ export function ComponentGallery({ idPrefix }: { idPrefix: string }) {
             <Price amount={187500} size="xl" />
             <p className="text-sm text-text-muted">Indicative estimate — final price confirmed on call.</p>
           </Drawer>
-          <Button variant="ghost" onClick={() => toast.success('Reference copied', { description: 'GPC-1026-0042' })}>
+          <Button variant="ghost" onClick={() => toast.success('Reference copied', { description: 'SVP-1026-0042' })}>
             Show toast
           </Button>
           <Spinner className="text-accent" />

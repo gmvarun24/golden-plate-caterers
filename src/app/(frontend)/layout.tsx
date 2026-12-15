@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
+import { LOGO_VERSION } from '@/components/brand/logo-geometry'
 import { ServiceWorker } from '@/components/pwa/ServiceWorker'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { Toaster } from '@/components/ui/Toaster'
@@ -16,7 +17,15 @@ export async function generateMetadata(): Promise<Metadata> {
     description: `${brand.name}: premium event catering. Weddings, receptions, house-warmings, birthdays and corporate events.`,
     applicationName: brand.name,
     icons: {
-      icon: [{ url: brand.logo.favicon, type: 'image/svg+xml' }],
+      // The bundled favicon gets a version stamp so tabs pick up logo changes; uploaded ones keep their URL.
+      icon: [
+        {
+          url: brand.logo.favicon.startsWith('/brand/')
+            ? `${brand.logo.favicon}?v=${LOGO_VERSION}`
+            : brand.logo.favicon,
+          type: 'image/svg+xml',
+        },
+      ],
       apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
     },
     // Launch full-screen from the iOS home screen, like the manifest's `display: standalone`.

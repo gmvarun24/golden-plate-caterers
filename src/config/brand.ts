@@ -56,8 +56,8 @@ export const brandSchema = z.object({
 export type Brand = z.infer<typeof brandSchema>
 
 export const brandDefaults: Brand = brandSchema.parse({
-  name: 'Golden Plate Caterers',
-  shortName: 'Golden Plate',
+  name: 'Suvarna Plate',
+  shortName: 'Suvarna Plate',
   tagline: 'Every occasion, served in gold.',
   logo: {
     light: '/brand/logo-light.svg',
@@ -69,9 +69,9 @@ export const brandDefaults: Brand = brandSchema.parse({
   },
   contact: {
     // Placeholder contact details — replace from Brand Settings before launch.
-    phone: '+91 98765 43210',
-    whatsapp: '919876543210',
-    email: 'hello@goldenplatecaterers.in',
+    phone: '+91 99455 50814',
+    whatsapp: '919945550814',
+    email: 'hello@suvarnaplate.in',
   },
   hours: [
     { days: 'Mon – Sat', hours: '9:00 am – 8:00 pm' },
@@ -89,5 +89,5 @@ export const brandDefaults: Brand = brandSchema.parse({
     { platform: 'instagram', url: 'https://instagram.com/' },
     { platform: 'facebook', url: 'https://facebook.com/' },
   ],
-  referencePrefix: 'GPC',
+  referencePrefix: 'SVP',
 })

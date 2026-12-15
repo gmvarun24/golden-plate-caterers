@@ -1,4 +1,4 @@
-# Golden Plate Caterers
+# Suvarna Plate
 
 A premium event-catering showcase and enquiry platform for Bengaluru: Next.js (App Router) and Payload CMS 3
 in one app, backed by PostgreSQL.
@@ -62,8 +62,8 @@ The first account created becomes the owner. Search enquiries by **reference ID 
 ## How an enquiry works
 
 1. A customer customises a menu on `/menus/<slug>`. Their selection is saved on their device and the live estimate is computed by `calculateQuote()`.
-2. **Send enquiry** opens the form. The server action validates it (the same Zod schema as the client), checks the honeypot and rate limit, **reloads the menu and recomputes every price**, allocates a reference such as `GPC-1026-0042`, and saves a frozen snapshot.
-3. The customer lands on `/q/GPC-1026-0042-k3f9xq`, a private, unguessable, `noindex` page with WhatsApp, Call and Email buttons that are prefilled with the reference.
+2. **Send enquiry** opens the form. The server action validates it (the same Zod schema as the client), checks the honeypot and rate limit, **reloads the menu and recomputes every price**, allocates a reference such as `SVP-1026-0042`, and saves a frozen snapshot.
+3. The customer lands on `/q/SVP-1026-0042-k3f9xq`, a private, unguessable, `noindex` page with WhatsApp, Call and Email buttons that are prefilled with the reference.
 4. Emails go out after the response: one to the admin with a direct link to the enquiry, and a confirmation to the customer if they gave an email. During development they are printed in the terminal (`EMAIL_PROVIDER=console`).
 5. Staff work the enquiry in `/admin`: change the status, add notes, assign it, or export a CSV.
 

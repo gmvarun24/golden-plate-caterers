@@ -1,6 +1,7 @@
 /**
- * Seeds the catalogue with realistic Bengaluru data. Idempotent: re-running updates records in
- * place (matched by slug / code / name), so it is safe to run repeatedly.
+ * Seeds the site: occasions, add-ons, homepage copy and the real Suvarna Plate menus
+ * (src/content/real-menus.ts), and removes the old sample menus. Safe to re-run: occasions and
+ * add-ons are updated in place; menus and dishes are only added when missing.
  *
  *   npm run seed
  *
@@ -13,16 +14,13 @@ import sharp from 'sharp'
 
 import type { Media } from '../../src/payload-types'
 
-import { addOns, cuisines, dishes, eventTypes, packages, siteSettings, vendors } from './data'
+import { importRealMenus } from '../../src/content/import-menus'
+import { MENU_DISHES, MENU_PACKAGES } from '../../src/content/real-menus'
+import { removeSampleContent } from '../../src/content/remove-sample-content'
+
+import { addOns, cuisines, eventTypes, siteSettings } from './data'
 import { placeholderArt, type ArtPalette } from './placeholder-art'
-import {
-  PHOTO_SOURCES,
-  photoForAddOn,
-  photoForDish,
-  photoForEvent,
-  photosForPackage,
-  type PhotoKey,
-} from './photo-sources'
+import { PHOTO_SOURCES, photoForAddOn, photoForEvent, type PhotoKey } from './photo-sources'
 
 type Slugged = { id: number }
 
@@ -79,7 +77,7 @@ async function photo(payload: Payload, key: string, sourceKey: PhotoKey): Promis
   })
   if (existing.docs[0]) return existing.docs[0].id
   try {
-    const res = await fetch(source.url, { headers: { 'User-Agent': 'Golden Plate seed image importer' } })
+    const res = await fetch(source.url, { headers: { 'User-Agent': 'Suvarna Plate seed image importer' } })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const input = Buffer.from(await res.arrayBuffer())
     const data = await sharp(input)
@@ -138,155 +136,49 @@ async function removeOrphanedSeedMedia(payload: Payload) {
   }
 }
 
-const paragraph = (text: string) => ({
-  type: 'paragraph',
-  version: 1,
-  direction: 'ltr' as const,
-  format: '' as const,
-  indent: 0,
-  textFormat: 0,
-  textStyle: '',
-  children: [{ type: 'text', version: 1, text, format: 0, style: '', mode: 'normal' as const, detail: 0 }],
-})
-
-const richText = (paras: string[]) => ({
-  root: {
-    type: 'root',
-    version: 1,
-    direction: 'ltr' as const,
-    format: '' as const,
-    indent: 0,
-    children: paras.map(paragraph),
-  },
-})
-
 /** Seeds (or refreshes) the catalogue. Exported for the integration tests. */
 export async function runSeed(payload: Payload) {
   const log = (msg: string) => payload.logger.info(`[seed] ${msg}`)
 
-  const cuisineIds = new Map<string, number>()
   for (const [i, c] of cuisines.entries()) {
-    const doc = await upsert(payload, 'cuisines', { slug: c.slug }, { ...c, displayOrder: (i + 1) * 10 })
-    cuisineIds.set(c.slug, doc.id)
+    await upsert(payload, 'cuisines', { slug: c.slug }, { ...c, displayOrder: (i + 1) * 10 })
   }
   log(`${cuisines.length} cuisines`)
 
-  const eventIds = new Map<string, number>()
   for (const [i, e] of eventTypes.entries()) {
     const heroImage = await photo(payload, `occasion-${e.slug}`, photoForEvent(e.slug))
-    const doc = await upsert(
-      payload,
-      'event-types',
-      { slug: e.slug },
-      { ...e, heroImage, displayOrder: (i + 1) * 10 },
-    )
-    eventIds.set(e.slug, doc.id)
+    await upsert(payload, 'event-types', { slug: e.slug }, { ...e, heroImage, displayOrder: (i + 1) * 10 })
   }
   log(`${eventTypes.length} event types`)
 
-  const vendorIds = new Map<string, number>()
-  for (const v of vendors) {
-    const doc = await upsert(payload, 'vendors', { code: v.code }, { ...v, active: true })
-    vendorIds.set(v.code, doc.id)
-  }
-  log(`${vendors.length} vendors (internal)`)
-
-  const dishIds = new Map<string, number>()
-  for (const d of dishes) {
-    const image = await photo(
-      payload,
-      `dish-${d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-      photoForDish(d.name, d.diet),
-    )
-    const doc = await upsert(
-      payload,
-      'menu-items',
-      { name: d.name },
-      {
-        name: d.name,
-        description: d.description,
-        diet: d.diet,
-        spiceLevel: String(d.spice),
-        cuisine: cuisineIds.get(d.cuisine),
-        image,
-        isPremium: Boolean(d.premium),
-        surchargePerPlate: d.premium ?? 0,
-        defaultSelected: Boolean(d.defaultSelected),
-      },
-    )
-    dishIds.set(d.name, doc.id)
-  }
-  log(`${dishes.length} dishes`)
-
-  const addOnIds = new Map<string, number>()
   for (const a of addOns) {
     const image = await photo(
       payload,
       `addon-${a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
       photoForAddOn(a.name),
     )
-    const doc = await upsert(
+    await upsert(
       payload,
       'add-ons',
       { name: a.name },
       { ...a, image, isGlobal: Boolean(a.isGlobal), active: true },
     )
-    addOnIds.set(a.name, doc.id)
   }
   log(`${addOns.length} add-ons`)
 
-  const need = <T>(map: Map<string, T>, key: string, what: string): T => {
-    const v = map.get(key)
-    if (v === undefined) throw new Error(`Seed data error: unknown ${what} "${key}"`)
-    return v
+  // Photos the real menus refer to (by alt text), so dishes and menus get pictures.
+  const wanted = new Set([
+    ...MENU_DISHES.flatMap((d) => (d.photo ? [d.photo] : [])),
+    ...MENU_PACKAGES.flatMap((p) => p.gallery),
+  ])
+  for (const [key, source] of Object.entries(PHOTO_SOURCES) as [
+    PhotoKey,
+    (typeof PHOTO_SOURCES)[PhotoKey],
+  ][]) {
+    if (wanted.has(source.alt)) await photo(payload, `menu-${key}`, key)
   }
-
-  for (const p of packages) {
-    const packagePhotos = photosForPackage(p.slug)
-    const gallery = [
-      await photo(payload, `package-${p.slug}-1`, packagePhotos[0]),
-      await photo(payload, `package-${p.slug}-2`, packagePhotos[1]),
-    ]
-    await upsert(
-      payload,
-      'packages',
-      { slug: p.slug },
-      {
-        title: p.title,
-        slug: p.slug,
-        diet: p.diet,
-        vendor: need(vendorIds, p.vendor, 'vendor'),
-        eventTypes: p.eventTypes.map((s) => need(eventIds, s, 'event type')),
-        cuisines: p.cuisines.map((s) => need(cuisineIds, s, 'cuisine')),
-        shortDescription: p.shortDescription,
-        description: richText(p.description),
-        gallery,
-        minGuests: p.minGuests,
-        maxGuests: p.maxGuests,
-        priceTiers: p.tiers.map(([minGuests, maxGuests, pricePerPlate]) => ({
-          minGuests,
-          maxGuests,
-          pricePerPlate,
-        })),
-        costPricePerPlate: p.costPricePerPlate,
-        sections: p.sections.map((s) => ({
-          title: s.title,
-          description: s.description,
-          rule: { min: s.min, max: s.max },
-          items: s.dishes.map((name) => ({
-            menuItem: need(dishIds, name, 'dish'),
-            premium: 'inherit',
-            defaultSelected: 'inherit',
-          })),
-        })),
-        addOns: p.addOns.map((name) => ({ addOn: need(addOnIds, name, 'add-on') })),
-        featured: Boolean(p.featured),
-        popularity: p.popularity,
-        published: true,
-      },
-    )
-  }
-  log(`${packages.length} packages`)
+  await importRealMenus(payload)
+  await removeSampleContent(payload)
 
   // Before the orphan cleanup, so the hero photo counts as used.
   const heroImage = await photo(payload, 'home-hero', 'brassThali')

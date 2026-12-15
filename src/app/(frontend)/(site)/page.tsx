@@ -59,10 +59,7 @@ export default async function HomePage() {
         ]}
       />
 
-      <section
-        aria-labelledby="occasions-title"
-        className="overflow-hidden py-(--spacing-section)"
-      >
+      <section aria-labelledby="occasions-title" className="overflow-hidden py-(--spacing-section)">
         <div className="container-wide flex flex-col gap-12">
           <SectionHeading
             id="occasions-title"
@@ -124,7 +121,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <HowItWorks />
+      <HowItWorks steps={site.howItWorks} />
 
       <WhyChooseUs items={site.whyChooseUs} />
 
@@ -135,7 +132,12 @@ export default async function HomePage() {
         ]}
       />
 
-      <Testimonials items={site.testimonials} />
+      <Testimonials
+        items={site.testimonials}
+        visible={site.showTestimonials}
+        teaser={site.testimonialsTeaser}
+        image={featured[1]?.image ?? featured[0]?.image ?? null}
+      />
 
       {site.faq.length > 0 && (
         <section aria-labelledby="faq-title" className="pb-(--spacing-section)">
@@ -144,13 +146,15 @@ export default async function HomePage() {
               <SectionHeading id="faq-title" eyebrow="FAQ" title="Good to know" />
             </div>
             <div className="flex flex-col gap-6 lg:col-span-8">
-              <FaqList items={site.faq.slice(0, 5)} />
-              <NextLink
-                href="/faq"
-                className="self-start text-accent underline underline-offset-4 hover:text-accent-hover"
-              >
-                All questions
-              </NextLink>
+              <FaqList items={site.faq.slice(0, 4)} />
+              {site.faq.length > 4 && (
+                <NextLink
+                  href="/faq"
+                  className="self-start text-accent underline underline-offset-4 hover:text-accent-hover"
+                >
+                  See all {site.faq.length} questions
+                </NextLink>
+              )}
             </div>
           </div>
         </section>
