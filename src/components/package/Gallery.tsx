@@ -16,7 +16,7 @@ export function Gallery({ images, title }: { images: PublicImage[]; title: strin
         <MediaImage image={current} variant="hero" sizes="(min-width: 1024px) 55vw, 100vw" priority />
       </div>
       {images.length > 1 && (
-        <ul className="flex gap-3" aria-label={`${title} photos`}>
+        <ul className="flex flex-wrap gap-3" aria-label={`${title} photos`}>
           {images.map((img, i) => (
             <li key={img.url}>
               <button

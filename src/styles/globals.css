@@ -17,6 +17,14 @@
     scrollbar-gutter: stable;
   }
 
+  /* Safety net: the page itself never scrolls sideways on phones. Intentional horizontal scrollers
+   * (the occasions carousel, tab rows) scroll inside their own box. `clip`, not `hidden`, so neither
+   * element becomes a scroll container and the sticky header keeps working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     min-height: 100dvh;
     background-color: var(--color-bg);
