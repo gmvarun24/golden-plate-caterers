@@ -24,10 +24,13 @@ type OverlayProps = {
 const overlayClass =
   'fixed inset-0 z-(--z-modal) bg-scrim backdrop-blur-[2px] data-[state=open]:animate-fade-in data-[state=closed]:pointer-events-none data-[state=closed]:animate-fade-out'
 
-function CloseButton() {
+function CloseButton({ className }: { className?: string }) {
   return (
     <Dialog.Close
-      className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-text-muted transition-colors hover:bg-accent-soft hover:text-text"
+      className={cn(
+        'absolute top-3 right-3 grid size-11 place-items-center rounded-full text-text-muted transition-colors hover:bg-accent-soft hover:text-text',
+        className,
+      )}
       aria-label="Close"
     >
       <CloseIcon className="size-5" />
@@ -57,7 +60,7 @@ export function Modal({ open, onOpenChange, trigger, title, description, hideTit
           data-lenis-prevent
           {...(description ? {} : { 'aria-describedby': undefined })}
           className={cn(
-            'fixed top-1/2 left-1/2 z-(--z-modal) flex max-h-[min(90dvh,48rem)] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-5',
+            'fixed top-1/2 left-1/2 z-(--z-modal) flex max-h-[min(90dvh,48rem,calc(100dvh-2*env(safe-area-inset-top)-2rem))] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-5',
             'overflow-y-auto rounded-lg border border-border bg-surface-raised p-6 text-text shadow-overlay sm:p-8',
             'data-[state=open]:animate-fade-in data-[state=closed]:pointer-events-none data-[state=closed]:animate-fade-out',
             className,
@@ -90,9 +93,9 @@ export function Drawer({ side = 'right', open, onOpenChange, trigger, title, des
           className={cn(
             'fixed z-(--z-drawer) flex flex-col bg-surface-raised text-text shadow-overlay',
             side === 'right' &&
-              'inset-y-0 right-0 h-dvh w-full max-w-md border-l border-border data-[state=open]:animate-slide-in-right data-[state=closed]:pointer-events-none data-[state=closed]:animate-slide-out-right',
+              'inset-y-0 right-0 h-dvh w-full max-w-md border-l border-border pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] data-[state=open]:animate-slide-in-right data-[state=closed]:pointer-events-none data-[state=closed]:animate-slide-out-right',
             side === 'bottom' &&
-              'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-xl border-t border-border pb-[env(safe-area-inset-bottom)] data-[state=open]:animate-slide-in-bottom data-[state=closed]:pointer-events-none data-[state=closed]:animate-slide-out-bottom',
+              'inset-x-0 bottom-0 max-h-[min(90dvh,calc(100dvh-env(safe-area-inset-top)-0.75rem))] rounded-t-xl border-t border-border pb-[env(safe-area-inset-bottom)] data-[state=open]:animate-slide-in-bottom data-[state=closed]:pointer-events-none data-[state=closed]:animate-slide-out-bottom',
             className,
           )}
         >
@@ -104,7 +107,9 @@ export function Drawer({ side = 'right', open, onOpenChange, trigger, title, des
             {children}
           </div>
           {footer && <div className="flex flex-wrap gap-3 border-t border-border p-4">{footer}</div>}
-          <CloseButton />
+          {/* In the installed app the page runs under the status bar: keep the side panel's close
+              button below it, level with the header's menu button. */}
+          <CloseButton className={side === 'right' ? 'top-[calc(env(safe-area-inset-top)+0.625rem)]' : undefined} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
