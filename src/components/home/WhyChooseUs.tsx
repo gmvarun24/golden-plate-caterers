@@ -17,9 +17,9 @@ export function WhyChooseUs({ items }: { items: { title: string; body: string }[
             lead="We bring the finest kitchens together under one name — and take responsibility for every plate."
           />
         </div>
-        <dl className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:col-span-7">
+        <dl className="grid gap-px overflow-hidden border-border bg-border max-sm:border-y sm:grid-cols-2 sm:rounded-md sm:border lg:col-span-7">
           {items.map((item) => (
-            <div key={item.title} className="flex flex-col gap-3 bg-bg-subtle p-7">
+            <div key={item.title} className="flex flex-col gap-1.5 bg-bg-subtle py-5 sm:gap-3 sm:p-7">
               <dt className="font-display text-2xl">{item.title}</dt>
               <dd className="text-text-muted">{item.body}</dd>
             </div>

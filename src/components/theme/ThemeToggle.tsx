@@ -31,7 +31,6 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={label}
       title={label}
-      data-cursor="magnetic"
       className={cn(
         'relative inline-grid size-11 place-items-center rounded-full text-text',
         'transition-colors duration-(--duration-fast) ease-standard hover:bg-accent-soft hover:text-accent',

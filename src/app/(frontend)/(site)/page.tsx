@@ -52,6 +52,7 @@ export default async function HomePage() {
           brand.contact.whatsapp,
           `Hi ${brand.name}, I'd like to plan catering for an event.`,
         )}
+        summary={`${all.length} signature menus for ${events.length} occasions${minPrice ? `, from ₹${minPrice} a plate` : ''}.`}
         stats={[
           { value: String(events.length), label: 'Occasions' },
           { value: String(all.length), label: 'Signature menus' },
@@ -114,9 +115,10 @@ export default async function HomePage() {
               </NextLink>
             }
           />
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Phones swipe through the menus instead of scrolling past three tall cards. */}
+          <ul className="grid gap-6 max-md:-mx-(--spacing-gutter) max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-(--spacing-gutter) max-md:gap-4 max-md:overflow-x-auto max-md:px-(--spacing-gutter) max-md:pb-3 md:grid-cols-2 lg:grid-cols-3">
             {featured.map((p, i) => (
-              <li key={p.slug} data-reveal="fade-up" style={{ '--i': i } as React.CSSProperties}>
+              <li key={p.slug} data-reveal="fade-up" style={{ '--i': i } as React.CSSProperties} className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start">
                 <PackageCard pkg={p} />
               </li>
             ))}

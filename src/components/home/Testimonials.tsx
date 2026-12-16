@@ -67,14 +67,14 @@ function TestimonialsTeaser({
   return (
     <section aria-labelledby="testimonials-title" className="py-(--spacing-section)">
       <div className="container-wide flex flex-col gap-14">
-        <SectionHeading id="testimonials-title" eyebrow="Kind words" title="Stories from our tables" />
+        <SectionHeading id="testimonials-title" eyebrow="Kind words" title="Stories from our tables" className="max-lg:!flex-col max-lg:!items-center max-lg:text-center max-lg:[&>div]:items-center" />
         <div className="relative isolate overflow-hidden rounded-md">
           {image && (
             <div aria-hidden="true" className="blur-2xl absolute inset-0 -z-10 scale-110 saturate-125">
               <MediaImage image={image} variant="card" sizes="40vw" />
             </div>
           )}
-          <ul aria-hidden="true" className="grid gap-6 p-4 blur-[3px] select-none md:grid-cols-2 md:p-6">
+          <ul aria-hidden="true" className="grid gap-6 p-4 blur-[3px] select-none max-md:hidden md:grid-cols-2 md:p-6">
             {[0, 1, 2, 3].map((i) => (
               <li
                 key={i}
@@ -102,15 +102,15 @@ function TestimonialsTeaser({
               </li>
             ))}
           </ul>
-          <div className="absolute inset-0 flex items-center justify-center bg-bg/45 p-6 backdrop-blur-md">
-            <div className="flex max-w-md flex-col items-center gap-5 rounded-md border border-border bg-surface-raised px-8 py-10 text-center shadow-lg">
+          <div className="flex items-center justify-center bg-bg/45 p-5 backdrop-blur-md md:absolute md:inset-0 md:p-6">
+            <div className="flex w-full max-w-md flex-col items-center gap-5 rounded-md border border-border bg-surface-raised px-6 py-10 md:px-8 text-center shadow-lg">
               <span className="flex size-14 items-center justify-center rounded-full border border-accent-fill/60 text-2xl text-accent">
                 <LockIcon />
               </span>
               <p className="eyebrow text-accent">Unveiling soon</p>
-              <p className="font-display text-3xl leading-snug">{heading}</p>
-              <p className="text-text-muted">{body}</p>
-              <NextLink href="/contact" className={buttonVariants({ size: 'lg' })}>
+              <p className="font-display text-2xl leading-snug text-balance md:text-3xl">{heading}</p>
+              <p className="text-balance text-text-muted">{body}</p>
+              <NextLink href="/contact" className={cn(buttonVariants({ size: 'lg' }), 'max-w-full max-[22rem]:px-5 max-[22rem]:text-sm')}>
                 Plan your event with us
               </NextLink>
             </div>

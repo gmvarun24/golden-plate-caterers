@@ -1,5 +1,7 @@
 import type { ArrayField } from 'payload'
 
+import { wholeNumber } from './whole-number'
+
 export type PriceTier = { minGuests: number; maxGuests: number; pricePerPlate: number }
 
 /**
@@ -15,6 +17,8 @@ export function validatePriceTiers(
   if (!tiers || tiers.length === 0) return 'Add at least one price tier.'
   for (const [i, t] of tiers.entries()) {
     if (t.minGuests == null || t.maxGuests == null || t.pricePerPlate == null) return `Tier ${i + 1} is incomplete.`
+    if (![t.minGuests, t.maxGuests, t.pricePerPlate].every(Number.isInteger))
+      return `Tier ${i + 1}: use whole numbers, without decimals.`
     if (t.minGuests > t.maxGuests) return `Tier ${i + 1}: minimum guests is above maximum.`
     if (t.pricePerPlate <= 0) return `Tier ${i + 1}: price must be above zero.`
   }
@@ -50,9 +54,9 @@ export const priceTiersField: ArrayField = {
     {
       type: 'row',
       fields: [
-        { name: 'minGuests', type: 'number', required: true, min: 1 },
-        { name: 'maxGuests', type: 'number', required: true, min: 1 },
-        { name: 'pricePerPlate', label: 'Price / plate (₹)', type: 'number', required: true, min: 1 },
+        { name: 'minGuests', type: 'number', required: true, min: 1, validate: wholeNumber },
+        { name: 'maxGuests', type: 'number', required: true, min: 1, validate: wholeNumber },
+        { name: 'pricePerPlate', label: 'Price / plate (₹)', type: 'number', required: true, min: 1, validate: wholeNumber },
       ],
     },
   ],

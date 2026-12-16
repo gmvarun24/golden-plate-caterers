@@ -59,7 +59,7 @@ Choices made where the brief was ambiguous or needed refining. Each entry record
 32. **Budget filter.** Without a guest count, a menu matches if any of its tier prices fall inside the range. With a guest count, the menu's exact per-plate price for that count must fall inside the range, and cards show that price.
 33. **The `/menus` loading boundary sits inside a `(list)` route group**, so it doesn't wrap `/menus/[slug]`. That keeps unknown slugs as real HTTP 404s, because `notFound()` runs before streaming starts.
 34. **Headline emphasis.** Admins mark gold italic words in CMS headlines with `*asterisks*` (for example "served *in gold*"). No rich-text editor is needed for one-line headlines.
-35. **The footer and the final call to action are always dark** (`data-theme="dark"`), giving the "evening reception" band in both themes.
+35. **The final call to action follows the theme** (page background with a soft gold glow), as does **the footer** (sunken surface), and on large screens spreads edge to edge like the header.
 36. **Phase 3 placeholders that later phases replace:**
     - The package call to action links to `/contact?menu=<slug>` until the Phase 4 customiser exists.
     - Occasions are a swipeable row on every screen size until Phase 5 adds the pinned horizontal scroll.
@@ -111,8 +111,8 @@ Choices made where the brief was ambiguous or needed refining. Each entry record
     - The marquee's speed and direction follow scroll velocity through Web Animations `playbackRate`, with no re-layout.
 56. **Custom cursor:**
     - Mouse only: it needs `(pointer: fine) and (hover: hover)` and no reduced motion.
-    - The dot tracks exactly, the ring follows with a lerp, and `requestAnimationFrame` sleeps once the ring settles. It uses transforms only.
-    - States come from `data-cursor`: `view`, `customise` and `drag` show labels, and `magnetic` pulls the element. Headlines invert beneath a disc using `mix-blend-mode: difference`.
+    - A "plate and dot": a gold dot inside one thin ring, both tracking the pointer exactly (transforms only, no animation loop). The ring widens a little over anything clickable and tightens on press.
+    - Over anything clickable the system hand pointer replaces the dot and ring, and a label names the action: `data-cursor-label` if set (the logo says "Namaskara · Go home"), else `data-cursor` (`view`, `customise`, `drag`), else the control's accessible name. No magnetic pull, element framing or blend-mode inversion: the owner asked for something simpler than the earlier design.
     - The native cursor is hidden only on the public site, never in form fields (the caret stays visible), and never in `/admin`, because the provider is mounted only in the site layout.
 57. **Page transitions** use a Motion `LazyMotion` curtain in `(site)/template.tsx`: an espresso panel with a gold edge wipes up in about 560 ms while the new page fades in. It is skipped on the first page load (LCP), never intercepts input, and is off under reduced motion. Filter changes on `/menus` replace only the query string, so they don't trigger it.
 58. **Micro-interactions:**
@@ -166,3 +166,5 @@ Choices made where the brief was ambiguous or needed refining. Each entry record
     - Images from other caterers' websites are never used. They're copyrighted and could expose another brand.
     - Re-running the seed reuses photos it has already imported and deletes only unreferenced images the seed itself created; user uploads are never touched.
     - Replace these with your own event photography before launch.
+
+68. **Phone layout.** The home plate comes first and bleeds under the header; a four-item bottom dock (Menus, Occasions, Call, WhatsApp) replaces the floating buttons and gives way to the estimate bar on menu pages. Below 48rem, section eyebrows are hidden, only the hero keeps its italic gold phrase, featured menus swipe, occasions sit two-up, and dishes that can't be picked fold to one line. Desktop is unchanged.

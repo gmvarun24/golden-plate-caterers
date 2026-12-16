@@ -163,7 +163,7 @@ function CustomiserInner({
             <p className="text-sm text-text-muted sm:col-span-2">
               At {formatINRNumber(selection.guests)} guests this menu starts{' '}
               <strong className="text-text">{formatINRFrom(quote.tier.pricePerPlate)} per plate</strong>
-              {pkg.tiers.length > 1 && ' — it drops as your guest list grows.'}
+              {(pkg.tiers.at(-1)?.pricePerPlate ?? 0) < (pkg.tiers[0]?.pricePerPlate ?? 0) && ' — it drops as your guest list grows.'}
             </p>
           )}
         </fieldset>
@@ -200,10 +200,12 @@ function CustomiserInner({
                       disabled={!checked && full}
                       onCheckedChange={() => toggleItem(s.id, item.id, s.max)}
                       title={
-                        <span className="flex flex-wrap items-center gap-2">
-                          <DietMark diet={item.diet} />
-                          {item.name}
-                          <SpiceLevel level={item.spiceLevel} />
+                        <span className="grid grid-cols-[auto_1fr] items-start gap-x-2">
+                          <DietMark diet={item.diet} className="mt-1" />
+                          <span className="flex flex-wrap items-center gap-x-2">
+                            {item.name}
+                            <SpiceLevel level={item.spiceLevel} />
+                          </span>
                         </span>
                       }
                       description={item.description}
@@ -277,7 +279,7 @@ function CustomiserInner({
             open={summaryOpen && !isDesktop}
             onOpenChange={setSummaryOpen}
             title="Your estimate"
-            trigger={<Button>{quote.valid ? 'Review & send' : 'Review'}</Button>}
+            trigger={<Button className="max-[22rem]:px-4">{quote.valid ? 'Review & send' : 'Review'}</Button>}
           >
             {summary}
           </Drawer>
@@ -351,7 +353,10 @@ function Summary({
       <div className="flex flex-col gap-1 border-t border-border-accent pt-4">
         <span className="flex flex-wrap justify-between gap-x-4 text-sm text-text-muted">
           <span>Estimated total</span>
-          <span className="tabular">{formatINRFrom(quote.perPlate.total)} per plate</span>
+          <span className="tabular">
+            {formatINRFrom(quote.perPlate.total)} per plate
+            {quote.flatTotal > 0 && ` + ${formatINR(quote.flatTotal)} flat`}
+          </span>
         </span>
         <span className="flex items-baseline gap-1.5">
           <span className="text-sm text-text-muted">from</span>
@@ -374,7 +379,7 @@ function Summary({
         </ul>
       )}
 
-      <Button size="lg" onClick={onEnquire} onPointerEnter={preloadForm} onFocus={preloadForm} disabled={!quote.valid} cursor="magnetic">
+      <Button size="lg" onClick={onEnquire} onPointerEnter={preloadForm} onFocus={preloadForm} disabled={!quote.valid}>
         Send enquiry
       </Button>
       <button type="button" onClick={onReset} className="self-center text-sm text-text-muted underline underline-offset-4 hover:text-accent">

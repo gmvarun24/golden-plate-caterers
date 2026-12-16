@@ -3,7 +3,7 @@
  * Colours are literal here on purpose: email clients don't support CSS variables.
  */
 import type { QuoteSnapshotV1 } from '../enquiry/snapshot'
-import { formatINR, formatINRFrom } from '../format/currency'
+import { formatINR, formatINRFrom, formatINRNumber } from '../format/currency'
 
 export type EnquiryEmailData = {
   brandName: string
@@ -38,7 +38,7 @@ function quoteTable(s: QuoteSnapshotV1): string {
   const lines = s.lines
     .map(
       (l) =>
-        `<tr><td style="padding:6px 0">${esc(l.label)}${l.quantity > 1 ? ` <span style="color:#655A4B">(${formatINR(l.unitPrice)} × ${l.quantity})</span>` : ''}</td><td align="right" style="padding:6px 0">${formatINR(l.amount)}</td></tr>`,
+        `<tr><td style="padding:6px 0">${esc(l.label)}${l.quantity > 1 ? ` <span style="color:#655A4B">(${formatINR(l.unitPrice)} × ${formatINRNumber(l.quantity)})</span>` : ''}</td><td align="right" style="padding:6px 0">${formatINR(l.amount)}</td></tr>`,
     )
     .join('')
   const menu = s.sections
@@ -78,11 +78,11 @@ export function customerConfirmationEmail(d: EnquiryEmailData) {
   const body = `<p style="margin-top:0">Dear ${esc(first)},</p>
 <p>Thank you for your enquiry. Your reference is</p>
 <p style="font-family:Georgia,serif;font-size:28px;letter-spacing:1px;margin:8px 0 16px">${esc(d.referenceId)}</p>
-<p>We’ll call you within one business day to talk through your menu and confirm the details. You can view your quote at any time:</p>
+<p>We’ll message or call you within one business day to talk through your menu and confirm the details. You can view your quote at any time:</p>
 <p><a href="${esc(d.quoteUrl)}" style="background:#C9A24B;color:#1E1913;padding:12px 20px;border-radius:999px;text-decoration:none;display:inline-block">View your quote</a></p>
 ${d.snapshot ? quoteTable(d.snapshot) : ''}
 <p>Questions? Call us on ${esc(d.brandPhone)} and mention your reference. <br><span style="color:#655A4B">${esc(d.hoursText)}</span></p>
 <p style="color:#655A4B;font-size:13px">There is no online payment — we never ask for payment by email or link.</p>`
-  const text = `Dear ${first},\n\nThank you for your enquiry. Your reference is ${d.referenceId}.\nView your quote: ${d.quoteUrl}\n\nWe'll call you within one business day. Questions? Call ${d.brandPhone} and mention your reference.\n${d.hoursText}`
+  const text = `Dear ${first},\n\nThank you for your enquiry. Your reference is ${d.referenceId}.\nView your quote: ${d.quoteUrl}\n\nWe'll message or call you within one business day. Questions? Call ${d.brandPhone} and mention your reference.\n${d.hoursText}`
   return { subject, html: shell(d.brandName, body), text }
 }

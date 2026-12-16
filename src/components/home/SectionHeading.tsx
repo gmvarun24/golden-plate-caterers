@@ -23,7 +23,7 @@ export function SectionHeading({ eyebrow, title, lead, action, id, className, al
       )}
     >
       <div className={cn('flex max-w-2xl flex-col gap-4', align === 'center' && 'items-center')}>
-        <p className="eyebrow text-accent">{eyebrow}</p>
+        <p className="eyebrow text-accent max-md:hidden">{eyebrow}</p>
         <h2 id={id} className="text-4xl leading-[1.05] tracking-display">
           {title}
         </h2>

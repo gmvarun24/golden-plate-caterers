@@ -38,7 +38,7 @@ export default async function MenusPage({ searchParams }: Props) {
     <FiltersProvider initial={filters}>
       <div className="container-wide flex flex-col gap-10 pt-12 pb-(--spacing-section) md:pt-16">
         <header className="flex flex-col gap-4">
-          <p className="eyebrow text-accent">Menus & packages</p>
+          <p className="eyebrow text-accent max-md:hidden">Menus & packages</p>
           <h1 className="text-5xl leading-tight tracking-display">
             {occasionName ? (
               <>

@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { isAdmin } from '@/access/roles'
 import { DISH_DIETS, DIET_LABELS } from '@/lib/catalog/constants'
+import { wholeNumber } from '@/fields/whole-number'
 import { catalogHooks } from '@/hooks/revalidate'
 
 /**
@@ -64,6 +65,7 @@ export const MenuItems: CollectionConfig = {
           type: 'number',
           defaultValue: 0,
           min: 0,
+          validate: wholeNumber,
           admin: { condition: (_, s) => Boolean(s?.isPremium) },
         },
         { name: 'defaultSelected', type: 'checkbox', defaultValue: false },

@@ -183,7 +183,7 @@ export const siteSettings = {
     },
     {
       title: 'Clear, honest pricing',
-      body: 'Starting prices per plate by guest count, every add-on itemised. No online payment — we confirm everything with you on a call.',
+      body: 'Starting prices per plate by guest count, every add-on itemised. No online payment — we confirm everything with you on a chat or call.',
     },
     { title: 'End to end', body: 'Homes to convention halls — setup, service and clean-up handled.' },
   ],
@@ -191,12 +191,12 @@ export const siteSettings = {
     {
       question: 'How is the price calculated?',
       answer:
-        'Each menu has a per-plate price that drops as your guest count grows. Premium dishes and per-plate add-ons are added per guest; flat add-ons such as service staff are added once. Every price you see is a starting price — we confirm the final price on a call.',
+        'Each menu has a per-plate price that drops as your guest count grows. Premium dishes and per-plate add-ons are added per guest; flat add-ons such as service staff are added once. Every price you see is a starting price — we confirm the final price on a chat or call.',
     },
     {
       question: 'Do I pay online?',
       answer:
-        'No. There is no online payment. Send an enquiry, we call you to finalise the menu and details, and payment is agreed directly with our team.',
+        'No. There is no online payment. Send an enquiry, we chat or call to finalise the menu and details, and payment is agreed directly with our team.',
     },
     {
       question: 'What is the minimum number of guests?',

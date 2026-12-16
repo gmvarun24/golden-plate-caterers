@@ -588,7 +588,7 @@ export const MENU_PACKAGES: MenuPackage[] = [
       'Pick from our full vegetarian list: Bengali sweets, Karnataka sweets and payasa, chaats, Manchurian starters, rotis and 23 rice baths.',
     description: [
       'Our complete vegetarian kitchen, laid out for you to choose from — over a hundred dishes across Bengali and Karnataka sweets, payasa, chaats, Indo-Chinese starters, rotis and rice baths.',
-      'Start from our suggestions and swap freely. We confirm the final menu with you on a call.',
+      'Start from our suggestions and swap freely. We confirm the final menu with you on a chat or call.',
     ],
     minGuests: 100,
     maxGuests: 1500,

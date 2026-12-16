@@ -8,20 +8,19 @@ import { telHref, whatsappHref } from '@/lib/contact'
 
 import { Emphasis } from './Emphasis'
 
-/** Dark "evening" band with every way to reach us. */
+/** Every way to reach us. Follows the site theme like the sections above it. */
 export function ContactCta({ brand, headline, body }: { brand: Brand; headline: string; body: string }) {
   return (
     <section
-      data-theme="dark"
       aria-labelledby="cta-title"
-      className="relative overflow-hidden py-(--spacing-section)"
+      className="relative overflow-hidden border-t border-border py-(--spacing-section)"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,var(--color-accent-soft),transparent_70%)]"
       />
       <div className="container-wide relative flex flex-col items-center gap-8 text-center">
-        <p className="eyebrow text-accent">Let&rsquo;s talk</p>
+        <p className="eyebrow text-accent max-md:hidden">Let&rsquo;s talk</p>
         <h2 id="cta-title" className="max-w-4xl text-5xl leading-tight tracking-display text-balance">
           <Emphasis text={headline} />
         </h2>
@@ -59,6 +58,7 @@ export function ContactCta({ brand, headline, body }: { brand: Brand; headline: 
         </p>
         <NextLink
           href="/menus"
+          data-cursor-label="Browse menus"
           className="text-sm text-accent underline underline-offset-4 hover:text-accent-hover"
         >
           Or browse menus and get an instant estimate

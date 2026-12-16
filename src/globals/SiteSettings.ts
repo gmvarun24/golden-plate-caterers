@@ -10,7 +10,7 @@ export { DEFAULT_ABOUT, DEFAULT_HOW_IT_WORKS, DEFAULT_TESTIMONIALS_TEASER }
 export const SITE_SETTINGS_TAG = 'site-settings'
 
 export const DEFAULT_PRICING_DISCLAIMER =
-  'Prices shown are starting prices. Your final price is confirmed on a call.'
+  'Prices shown are starting prices. Your final price is confirmed on a chat or call.'
 
 /** Homepage copy, FAQ, testimonials, SEO defaults and the pricing disclaimer. */
 export const SiteSettings: GlobalConfig = {

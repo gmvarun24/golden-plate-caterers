@@ -82,11 +82,6 @@
     background-size: 160px 160px;
   }
 
-  /* Pages with their own bottom bar (customiser) lift the floating contact buttons above it. */
-  body:has([data-sticky-bar]) [data-mobile-contact] {
-    transform: translateY(-4.75rem);
-  }
-
   /* Motion safety net: honour reduced-motion everywhere. */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -108,6 +103,18 @@
 .gp-cursor,
 .gp-cursor * {
   cursor: none !important;
+}
+/* Anything clickable gets the system hand, so it never looks like plain page. */
+.gp-cursor
+  :is(a[href], button, [role='button'], [role='checkbox'], [role='radio'], [role='tab'], [role='option'], summary, label):not(
+    :disabled,
+    [aria-disabled='true'],
+    [data-disabled]
+  ),
+.gp-cursor
+  :is(a[href], button, [role='button'], [role='tab'], summary, label):not(:disabled, [aria-disabled='true'], [data-disabled])
+  * {
+  cursor: pointer !important;
 }
 .gp-cursor :is(input, textarea, select, [contenteditable='true']) {
   cursor: auto !important;
@@ -233,6 +240,22 @@
   }
   a {
     text-decoration: none;
+  }
+}
+
+/* Phone overrides — outside @layer so they win over utility classes. */
+
+/* Pages with their own bottom bar (customiser) replace the phone dock with it. */
+body:has([data-sticky-bar]) [data-mobile-contact] {
+  display: none;
+}
+
+/* Phones: headings in one colour and upright. Only the home hero keeps its gold italic. */
+@media (max-width: 47.99rem) {
+  main h1:not(#hero-title) em,
+  main h2 em {
+    color: inherit;
+    font-style: normal;
   }
 }
 

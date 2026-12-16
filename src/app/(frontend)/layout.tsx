@@ -60,7 +60,8 @@ export default function FrontendLayout({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body>
+      {/* Browser extensions add attributes to <body> before React loads; this covers that element's attributes only. */}
+      <body suppressHydrationWarning>
         <ThemeProvider>
           <a
             href="#main"

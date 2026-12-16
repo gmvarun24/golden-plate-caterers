@@ -219,7 +219,7 @@ export function ComponentGallery({ idPrefix }: { idPrefix: string }) {
         <Accordion type="single" collapsible>
           <AccordionItem value="a" title="How is the price calculated?">
             Your per-plate price depends on the guest-count tier, plus any premium dishes and add-ons. The total
-            is an indicative estimate; we confirm the final price on a call.
+            is an indicative estimate; we confirm the final price on a chat or call.
           </AccordionItem>
           <AccordionItem value="b" title="Do I pay online?">
             No. There is no online payment. We call you, finalise the menu together, and agree payment in person.
@@ -253,7 +253,7 @@ export function ComponentGallery({ idPrefix }: { idPrefix: string }) {
           </Drawer>
           <Drawer side="bottom" trigger={<Button variant="secondary">Bottom sheet</Button>} title="Your estimate">
             <Price amount={187500} size="xl" />
-            <p className="text-sm text-text-muted">Indicative estimate — final price confirmed on call.</p>
+            <p className="text-sm text-text-muted">Indicative estimate — final price confirmed on a chat or call.</p>
           </Drawer>
           <Button variant="ghost" onClick={() => toast.success('Reference copied', { description: 'SVP-1026-0042' })}>
             Show toast
