@@ -20,9 +20,9 @@ export function ContactCta({ brand, headline, body }: { brand: Brand; headline: 
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,var(--color-accent-soft),transparent_70%)]"
       />
-      <div className="container-content relative flex flex-col items-center gap-8 text-center">
+      <div className="container-wide relative flex flex-col items-center gap-8 text-center">
         <p className="eyebrow text-accent">Let&rsquo;s talk</p>
-        <h2 id="cta-title" className="text-5xl leading-tight tracking-display text-balance">
+        <h2 id="cta-title" className="max-w-4xl text-5xl leading-tight tracking-display text-balance">
           <Emphasis text={headline} />
         </h2>
         <p className="max-w-xl text-lg text-text-muted">{body}</p>

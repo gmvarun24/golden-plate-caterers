@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function FaqPage() {
   const site = await getSiteContent()
   return (
-    <div className="container-content flex flex-col gap-12 pt-12 pb-(--spacing-section) md:pt-16">
+    <div className="container-wide flex flex-col gap-12 pt-12 *:max-w-4xl pb-(--spacing-section) md:pt-16">
       {site.faq.length > 0 && <JsonLd data={faqJsonLd(site.faq)} />}
       <PageHeader eyebrow="FAQ" title="Questions, answered" lead="Can’t find what you’re looking for? Call or WhatsApp us — we’re happy to help." />
       <FaqList items={site.faq} headingLevel="h2" />

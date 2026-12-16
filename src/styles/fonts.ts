@@ -4,7 +4,7 @@
  * The ₹ sign comes from tiny one-glyph fonts (public/fonts/rupee-*.otf, `npm run generate:rupee`)
  * so prices never download the large latin-ext subsets.
  */
-import { Fraunces, Inter_Tight } from 'next/font/google'
+import { Fraunces, Inter } from 'next/font/google'
 
 // Weight axis only: the optical-size/SOFT axes more than doubled the files. With CSS inlined,
 // the face is discovered immediately, so it isn't preloaded (keeps it off the critical path).
@@ -16,10 +16,11 @@ export const fontDisplay = Fraunces({
   variable: '--font-fraunces',
 })
 
-export const fontBody = Inter_Tight({
+// Inter (not Inter Tight) for running text: its default spacing is tuned for 14–18px reading sizes.
+export const fontBody = Inter({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter-tight',
+  variable: '--font-inter',
 })
 
 export const fontVariables = `${fontDisplay.variable} ${fontBody.variable}`

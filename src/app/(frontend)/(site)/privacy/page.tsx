@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default async function PrivacyPage() {
   const brand = await getBrand()
   return (
-    <div className="container-content flex flex-col gap-10 pt-12 pb-(--spacing-section) md:pt-16">
+    <div className="container-wide flex flex-col gap-10 pt-12 pb-(--spacing-section) md:pt-16">
       <PageHeader eyebrow="Legal" title="Privacy policy" lead="Last updated: October 2026" />
       <ReviewNotice />
       <Prose>
