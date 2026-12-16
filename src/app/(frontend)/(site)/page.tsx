@@ -59,7 +59,10 @@ export default async function HomePage() {
         ]}
       />
 
-      <section aria-labelledby="occasions-title" className="overflow-hidden py-(--spacing-section)">
+      {/* On phones the carousel slides in from the right (a transform on the scroller itself), so this
+          section must clip it. `relative isolate` gives iOS Safari a positioned clipping box; with a
+          plain overflow-hidden section the moving row could stick out and scroll the page sideways. */}
+      <section aria-labelledby="occasions-title" className="relative isolate overflow-hidden py-(--spacing-section)">
         <div className="container-wide flex flex-col gap-12">
           <SectionHeading
             id="occasions-title"
@@ -152,7 +155,7 @@ export default async function HomePage() {
                   href="/faq"
                   className="self-start text-accent underline underline-offset-4 hover:text-accent-hover"
                 >
-                  See all {site.faq.length} questions
+                  See all questions
                 </NextLink>
               )}
             </div>
