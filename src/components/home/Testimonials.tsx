@@ -108,7 +108,7 @@ function TestimonialsTeaser({
                 <LockIcon />
               </span>
               <p className="eyebrow text-accent">Unveiling soon</p>
-              <p className="font-display text-3xl leading-tight">{heading}</p>
+              <p className="font-display text-3xl leading-snug">{heading}</p>
               <p className="text-text-muted">{body}</p>
               <NextLink href="/contact" className={buttonVariants({ size: 'lg' })}>
                 Plan your event with us

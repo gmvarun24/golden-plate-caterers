@@ -134,7 +134,7 @@ export default async function PackagePage({ params }: Props) {
                 ))}
               </tbody>
             </table>
-            <p className="mt-4 text-xs text-text-muted">{site.pricingDisclaimer}</p>
+            <p className="mt-4 text-sm text-text-muted">{site.pricingDisclaimer}</p>
             <div className="mt-5 flex flex-col gap-3">
               <a href="#customise" className={buttonVariants({ size: 'lg' })} data-cursor="customise">
                 Customise this menu <ArrowRightIcon />
@@ -159,7 +159,7 @@ export default async function PackagePage({ params }: Props) {
       <section id="customise" aria-labelledby="customise-title" className="container-wide scroll-mt-20 pt-(--spacing-section)">
         <div className="mb-10 flex max-w-2xl flex-col gap-3">
           <p className="eyebrow text-accent">Customise</p>
-          <h2 id="customise-title" className="text-5xl leading-tight tracking-display">
+          <h2 id="customise-title" className="text-4xl leading-[1.05] tracking-display">
             Make it <em className="text-accent-display italic">yours</em>
           </h2>
           <p className="text-lg text-text-muted">
@@ -172,7 +172,7 @@ export default async function PackagePage({ params }: Props) {
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="container-wide pt-(--spacing-section)">
-          <h2 id="related-title" className="mb-8 text-4xl">
+          <h2 id="related-title" className="mb-8 text-4xl leading-[1.05] tracking-display">
             You may also like
           </h2>
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

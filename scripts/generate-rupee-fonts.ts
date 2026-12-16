@@ -33,5 +33,5 @@ function build(source: opentype.Font, family: string, out: string) {
   console.log(`✓ ${out} (${buf.length} bytes)`)
 }
 
-build(load('fraunces/files/fraunces-latin-ext-400-normal.woff'), 'GP Rupee Serif', 'rupee-serif.otf')
-build(load('inter-tight/files/inter-tight-latin-ext-500-normal.woff'), 'GP Rupee Sans', 'rupee-sans.otf')
+build(load('fraunces/files/fraunces-latin-ext-400-normal.woff'), 'SVP Rupee Serif', 'rupee-serif.otf')
+build(load('inter-tight/files/inter-tight-latin-ext-500-normal.woff'), 'SVP Rupee Sans', 'rupee-sans.otf')

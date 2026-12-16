@@ -189,7 +189,7 @@ function CustomiserInner({
                 </div>
               </div>
               {s.description && <p className="text-sm text-text-muted">{s.description}</p>}
-              {full && <p className="text-xs text-text-muted">You’ve chosen {s.max}. Remove one to pick another.</p>}
+              {full && <p className="text-sm text-text-muted">You’ve chosen {s.max}. Remove one to pick another.</p>}
               <div className="grid gap-3 sm:grid-cols-2">
                 {s.items.map((item) => {
                   const checked = chosen.includes(item.id)
@@ -358,7 +358,7 @@ function Summary({
           <AnimatedPrice value={quote.total} className="font-display text-4xl" />
         </span>
       </div>
-      <p className="text-xs text-text-muted">{disclaimer}</p>
+      <p className="text-sm text-text-muted">{disclaimer}</p>
 
       {!quote.valid && (
         <ul className="flex flex-col gap-1.5 rounded-sm bg-bg-subtle p-3 text-sm" aria-live="polite">
@@ -377,7 +377,7 @@ function Summary({
       <Button size="lg" onClick={onEnquire} onPointerEnter={preloadForm} onFocus={preloadForm} disabled={!quote.valid} cursor="magnetic">
         Send enquiry
       </Button>
-      <button type="button" onClick={onReset} className="self-center text-xs text-text-muted underline underline-offset-4 hover:text-accent">
+      <button type="button" onClick={onReset} className="self-center text-sm text-text-muted underline underline-offset-4 hover:text-accent">
         Reset to the chef’s defaults
       </button>
     </div>

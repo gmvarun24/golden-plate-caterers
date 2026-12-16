@@ -13,6 +13,7 @@ import { ScrollScene } from '@/components/motion/ScrollScene'
 export function PinnedSteps({ children }: { children: ReactNode }) {
   return (
     <ScrollScene
+      className="w-full"
       media="(min-width: 64rem)"
       setup={(root, { gsap }) => {
         const section = root.closest('section') ?? root

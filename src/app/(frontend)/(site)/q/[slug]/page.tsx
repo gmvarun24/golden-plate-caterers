@@ -45,7 +45,7 @@ export default async function QuotePage({ params }: Props) {
   const mailBody = `Hello ${brand.name},\n\nI'd like to discuss my quote ${quote.referenceId} (${summary}).${estimate ? `\n${estimate}` : ''}\n\n${url}\n\nThank you,\n${quote.firstName}`
 
   return (
-    <div className="container-content flex flex-col gap-12 pt-12 pb-(--spacing-section) md:pt-16 print:pt-0">
+    <div className="container-wide flex flex-col gap-12 pt-12 *:max-w-4xl pb-(--spacing-section) md:pt-16 print:pt-0">
       <header className="flex flex-col gap-6">
         <p className="eyebrow text-accent">{quote.firstName ? `Thank you, ${quote.firstName}` : 'Thank you'}</p>
         <h1 className="text-4xl leading-tight tracking-display">Your enquiry is with us.</h1>
@@ -181,7 +181,7 @@ export default async function QuotePage({ params }: Props) {
                 <tr>
                   <th scope="row" colSpan={2} className="pt-4 text-left font-display text-2xl font-normal">
                     Estimated total
-                    <span className="block font-body text-xs text-text-muted">{formatINRFrom(s.perPlateTotal)} per plate{s.flatTotal ? ` + ${formatINR(s.flatTotal)} flat` : ''}</span>
+                    <span className="block font-body text-sm text-text-muted">{formatINRFrom(s.perPlateTotal)} per plate{s.flatTotal ? ` + ${formatINR(s.flatTotal)} flat` : ''}</span>
                   </th>
                   <td className="pt-4 text-right font-display text-4xl tabular">
                     <span className="mr-1.5 font-body text-sm text-text-muted">from</span>

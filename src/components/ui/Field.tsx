@@ -48,12 +48,12 @@ export function Field({ label, hint, error, required = false, hideLabel, id, cla
         </label>
         {children}
         {hint && !error && (
-          <p id={hintId} className="text-xs text-text-muted">
+          <p id={hintId} className="text-sm text-text-muted">
             {hint}
           </p>
         )}
         {error && (
-          <p id={errorId} role="alert" className="text-xs font-medium text-danger">
+          <p id={errorId} role="alert" className="text-sm font-medium text-danger">
             {error}
           </p>
         )}

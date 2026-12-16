@@ -94,7 +94,7 @@ export async function SiteFooter() {
       </div>
 
       <div className="border-t border-border">
-        <div className="container-wide flex flex-col gap-3 py-6 text-xs text-text-muted md:flex-row md:items-center md:justify-between">
+        <div className="container-wide flex flex-col gap-3 py-6 text-sm text-text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {brand.name}.
           </p>

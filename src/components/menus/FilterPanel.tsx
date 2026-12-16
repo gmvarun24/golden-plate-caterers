@@ -124,7 +124,7 @@ export function FilterPanel({ occasions, cuisines, bounds, idPrefix }: Props) {
           onBlur={commitGuests}
           onKeyDown={(e) => e.key === 'Enter' && commitGuests()}
         />
-        <p className="text-xs text-text-muted">Shows menus that serve this many guests, priced for your count.</p>
+        <p className="text-sm text-text-muted">Shows menus that serve this many guests, priced for your count.</p>
       </Group>
     </div>
   )
