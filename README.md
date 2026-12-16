@@ -35,8 +35,8 @@ npm run dev                     # http://localhost:3000
 | `npm run dev` / `npm run build` / `npm start` | Next.js dev server, production build, production server |
 | `npm run check` | Typecheck, lint, unit tests, contrast check and raw-colour check |
 | `npm run typecheck` · `npm run lint` · `npm test` | Individual checks (unit tests) |
-| `npm run test:int` | Integration tests against a throwaway `golden_plate_test` database (needs `npm run db:up`) |
-| `npm run test:e2e` | Playwright: production build on :3200 with its own `golden_plate_e2e` DB (first run: `npx playwright install chromium`) |
+| `npm run test:int` | Integration tests against a throwaway `suvarna_plate_test` database (needs `npm run db:up`) |
+| `npm run test:e2e` | Playwright: production build on :3200 with its own `suvarna_plate_e2e` DB (first run: `npx playwright install chromium`) |
 | `npm run check:contrast` | WCAG AA check of every semantic colour pair in both themes |
 | `npm run check:colors` | Fails if a component or page hard-codes a colour |
 | `npm run generate:logo` | Regenerates the placeholder logo from the brand fonts |

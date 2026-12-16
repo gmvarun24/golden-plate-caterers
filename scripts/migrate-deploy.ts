@@ -3,8 +3,11 @@
  *
  *   npm run migrate:deploy        (Vercel build command: npm run migrate:deploy && npm run build)
  *
- * - Vercel Preview / Development builds skip migrations, so a preview can never change the
- *   production schema (previews often share its DATABASE_URL).
+ * - Production always migrates.
+ * - Preview builds migrate only with MIGRATE_PREVIEWS=true, set in Vercel for the Preview environment
+ *   once Neon's integration gives every preview its own database branch. Without it they skip, so a
+ *   preview that still shares production's DATABASE_URL can never change the production schema.
+ * - Development builds never migrate.
  * - If the database was ever changed by `next dev` (Payload's dev-mode schema push), Payload marks it
  *   with a `batch = -1` row and `payload migrate` asks an interactive yes/no question that a build
  *   can't answer. We stop with instructions instead of hanging.
@@ -14,10 +17,15 @@ import { spawnSync } from 'node:child_process'
 import pg from 'pg'
 
 const env = process.env.VERCEL_ENV
-if (env && env !== 'production') {
-  console.log(`migrate:deploy — skipped on Vercel "${env}" builds (only Production runs migrations).`)
+const previewOptIn = env === 'preview' && process.env.MIGRATE_PREVIEWS === 'true'
+if (env && env !== 'production' && !previewOptIn) {
+  console.log(
+    `migrate:deploy — skipped on Vercel "${env}" builds. Previews migrate only with MIGRATE_PREVIEWS=true ` +
+      '(set it once each preview has its own Neon database branch).',
+  )
   process.exit(0)
 }
+if (previewOptIn) console.log('migrate:deploy — migrating this preview\'s own database branch.')
 
 const url = process.env.DATABASE_URL
 if (!url) {

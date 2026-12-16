@@ -6,13 +6,14 @@ import { ServiceWorker } from '@/components/pwa/ServiceWorker'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { Toaster } from '@/components/ui/Toaster'
 import { getBrand } from '@/lib/brand/get-brand'
+import { serverEnv } from '@/lib/env'
 import { fontVariables } from '@/styles/fonts'
 import '@/styles/globals.css'
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await getBrand()
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+    metadataBase: new URL(serverEnv.NEXT_PUBLIC_SITE_URL),
     title: { default: `${brand.name} — ${brand.tagline}`, template: `%s · ${brand.shortName}` },
     description: `${brand.name}: premium event catering. Weddings, receptions, house-warmings, birthdays and corporate events.`,
     applicationName: brand.name,

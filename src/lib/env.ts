@@ -44,6 +44,9 @@ const serverSchema = z.object({
 function parseServerEnv() {
   // Empty strings in .env mean "not set".
   const env = Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== ''))
+  // A Vercel preview is its own site: links, sitemap and the admin's API calls must stay on the
+  // preview (and its own database branch), even if NEXT_PUBLIC_SITE_URL is set for all environments.
+  if (env.VERCEL_ENV === 'preview' && env.VERCEL_BRANCH_URL) env.NEXT_PUBLIC_SITE_URL = `https://${env.VERCEL_BRANCH_URL}`
   const parsed = serverSchema.safeParse(env)
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `  • ${i.path.join('.')}: ${i.message}`).join('\n')
