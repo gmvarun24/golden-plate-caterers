@@ -33,10 +33,13 @@ npm run dev                     # http://localhost:3000
 | Command | What it does |
 | --- | --- |
 | `npm run dev` / `npm run build` / `npm start` | Next.js dev server, production build, production server |
+| `npm run devsafe` | Clears `.next` before starting the Next.js development server |
 | `npm run check` | Typecheck, lint, unit tests, contrast check and raw-colour check |
 | `npm run typecheck` · `npm run lint` · `npm test` | Individual checks (unit tests) |
+| `npm run test:watch` | Vitest unit tests in watch mode |
 | `npm run test:int` | Integration tests against a throwaway `suvarna_plate_test` database (needs `npm run db:up`) |
 | `npm run test:e2e` | Playwright: production build on :3200 with its own `suvarna_plate_e2e` DB (first run: `npx playwright install chromium`) |
+| `npm run format` | Formats the repository with Prettier |
 | `npm run check:contrast` | WCAG AA check of every semantic colour pair in both themes |
 | `npm run check:colors` | Fails if a component or page hard-codes a colour |
 | `npm run generate:logo` | Regenerates the placeholder logo from the brand fonts |
@@ -45,7 +48,9 @@ npm run dev                     # http://localhost:3000
 | `npm run generate:importmap` | Regenerates the admin import map after adding custom admin components |
 | `npm run migrate:create -- <name>` | Creates a database migration after schema changes (commit it) |
 | `npm run migrate` | Applies pending migrations — run as a deploy step before `npm start` |
+| `npm run migrate:deploy` | Applies migrations safely during deployment; skips previews unless `MIGRATE_PREVIEWS=true` |
 | `npm run seed` | Loads / refreshes the sample catalogue (idempotent; never touches users, enquiries or Brand Settings) |
+| `npm run import:menus` | Imports or refreshes the real menu catalogue data from `src/content/real-menus.ts` |
 | `npm run db:up` / `npm run db:down` | Starts or stops local Postgres (data persists in a Docker volume) |
 
 ## Admin roles
@@ -116,7 +121,7 @@ tests/unit/           Vitest
 ### Vercel
 1. In the Vercel project, open **Storage** and add a **Neon** Postgres database and a **Blob** store. Vercel adds `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` to the project for you. (If Neon names the variable differently, e.g. `POSTGRES_URL`, copy its value into `DATABASE_URL`.)
 2. Set the remaining env vars from `.env.example`: `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, `STORAGE_DRIVER=vercel-blob`, `RATE_LIMIT_SALT` and the email settings.
-3. Set the build command to `npm run migrate && npm run build` so each deploy applies new migrations first. (Or run `DATABASE_URL=… npm run migrate` yourself once per release.)
+3. Set the build command to `npm run migrate:deploy && npm run build` so production migrations run before the build. Preview builds skip migrations by default; set `MIGRATE_PREVIEWS=true` only after the preview has its own database branch. (For a manual migration, run `DATABASE_URL=… npm run migrate` once per release.)
 4. Open `/admin`, create the owner account and fill in **Brand Settings**. Optionally run `npm run seed` for sample menus.
 
 Image uploads go through a Vercel function, which accepts requests up to 4.5 MB. Resize larger photos before uploading. An S3-compatible bucket (`STORAGE_DRIVER=s3`, e.g. Cloudflare R2) also works on Vercel.
