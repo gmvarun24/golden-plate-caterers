@@ -2,6 +2,7 @@ import 'server-only'
 
 import config from '@payload-config'
 import { cached } from '@/lib/cache'
+import { serverEnv } from '@/lib/env'
 import { getPayload } from 'payload'
 
 import { CATALOG_TAG } from '@/hooks/revalidate'
@@ -37,7 +38,7 @@ const obj = <T,>(v: Rel<T>): T | null => (v && typeof v === 'object' ? v : null)
  * Payload returns absolute URLs (serverURL + /api/media/file/…). Same-site URLs become relative
  * so next/image treats them as local; external (S3/CDN) URLs are kept as-is.
  */
-const SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, '')
+const SITE_ORIGIN = serverEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
 function mediaPath(url: string): string {
   if (SITE_ORIGIN && url.startsWith(SITE_ORIGIN)) return url.slice(SITE_ORIGIN.length) || '/'
   try {
