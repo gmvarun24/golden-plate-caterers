@@ -4,6 +4,7 @@ import { MobileContactBar } from '@/components/layout/MobileContactBar'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { LazyEnhancements } from '@/components/motion/LazyEnhancements'
+import { PullToRefresh } from '@/components/pwa/PullToRefresh'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getBrand } from '@/lib/brand/get-brand'
 import { getCuisines, getPackageCards } from '@/lib/data/catalog'
@@ -25,6 +26,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       </main>
       <SiteFooter />
       <MobileContactBar />
+      <PullToRefresh />
       <LazyEnhancements />
     </>
   )
