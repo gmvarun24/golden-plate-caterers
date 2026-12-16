@@ -93,7 +93,7 @@ Choices made where the brief was ambiguous or needed refining. Each entry record
     - CSV export is at `GET /api/enquiries/export.csv[?status=…]`, for admins only. It is UTF-8 with a BOM for Excel and protects against spreadsheet formula injection. It has no vendor or cost columns.
 48. **General enquiries** (without a package) can be sent from `/contact`. The `?menu=<slug>` parameter prefills a note.
 49. **Overlay layering.** A `--z-popover` level (550) sits above modals and drawers, so date pickers and selects work inside the enquiry drawer. Closing overlays get `pointer-events: none`, so a fade-out can never swallow clicks.
-50. **Integration tests** (`npm run test:int`) run against a throwaway `golden_plate_test` database. It is dropped, recreated and seeded on every run, and never touches development data. They cover atomic reference IDs, rate limiting, the first-user owner rule, anonymous API denial, staff isolation, and that no public data-layer output contains any vendor name, code, contact, phone or cost field.
+50. **Integration tests** (`npm run test:int`) run against a throwaway `suvarna_plate_test` database. It is dropped, recreated and seeded on every run, and never touches development data. They cover atomic reference IDs, rate limiting, the first-user owner rule, anonymous API denial, staff isolation, and that no public data-layer output contains any vendor name, code, contact, phone or cost field.
 
 ## Phase 5 — Motion & polish
 
@@ -154,7 +154,7 @@ Choices made where the brief was ambiguous or needed refining. Each entry record
 65. **Tests:**
     - Unit (Vitest): pricing, references, validation, filters, CSV, JSON-LD, tokens, contrast.
     - Integration (`npm run test:int`, against a real Postgres).
-    - E2E (`npm run test:e2e`): Playwright on a production build with its own `.next-e2e` build directory, a `golden_plate_e2e` database and port 3200. It covers the full journey on desktop and mobile, form validation and the honeypot, axe WCAG 2.1 AA checks on 7 pages, a vendor-leak crawl of every sitemap URL and anonymous API endpoint, and SEO essentials.
+    - E2E (`npm run test:e2e`): Playwright on a production build with its own `.next-e2e` build directory, a `suvarna_plate_e2e` database and port 3200. It covers the full journey on desktop and mobile, form validation and the honeypot, axe WCAG 2.1 AA checks on 7 pages, a vendor-leak crawl of every sitemap URL and anonymous API endpoint, and SEO essentials.
 66. **Deployment:** Vercel (zero config) or a single VPS with `Dockerfile` (standalone output) and `docker-compose.prod.yml` (app, Postgres and a media volume, plus a `migrate` one-off).
 
 ## Sample photography

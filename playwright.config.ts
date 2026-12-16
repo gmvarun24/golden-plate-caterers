@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 3200
 const BASE_URL = `http://localhost:${PORT}`
-const E2E_DB = process.env.E2E_DATABASE_URL ?? 'postgres://postgres:postgres@localhost:5432/golden_plate_e2e'
+const E2E_DB = process.env.E2E_DATABASE_URL ?? 'postgres://postgres:postgres@localhost:5432/suvarna_plate_e2e'
 
 /**
  * End-to-end tests against a production build on :3200 with its own database and build dir,

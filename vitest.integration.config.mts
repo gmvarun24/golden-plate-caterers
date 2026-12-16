@@ -4,7 +4,7 @@ import tsconfigPaths from 'vite-tsconfig-paths'
 import { defineConfig } from 'vitest/config'
 
 /**
- * Integration tests against a real Postgres database (default: `golden_plate_test` on the
+ * Integration tests against a real Postgres database (default: `suvarna_plate_test` on the
  * docker-compose server; override with TEST_DATABASE_URL). The database is created and seeded
  * automatically and never touches your dev data.
  */
