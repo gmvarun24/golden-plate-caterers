@@ -58,7 +58,7 @@ export default async function QuotePage({ params }: Props) {
             <CopyReference referenceId={quote.referenceId} />
           </div>
           <p className="text-sm text-text-muted">
-            Keep this handy — mention it when you call or message us. We’ll call {quote.maskedPhone} within one business day.
+            Keep this handy — mention it when you call or message us. We’ll message or call {quote.maskedPhone} within one business day.
           </p>
         </div>
       </header>

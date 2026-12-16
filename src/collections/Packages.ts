@@ -4,6 +4,7 @@ import { isAdmin, isOwnerField } from '@/access/roles'
 import { priceTiersField } from '@/fields/price-tiers'
 import { seoField } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
+import { wholeNumber } from '@/fields/whole-number'
 import { DIETS, DIET_LABELS } from '@/lib/catalog/constants'
 import { catalogHooks } from '@/hooks/revalidate'
 
@@ -60,8 +61,8 @@ export const Packages: CollectionConfig = {
             {
               type: 'row',
               fields: [
-                { name: 'minGuests', type: 'number', required: true, min: 1 },
-                { name: 'maxGuests', type: 'number', required: true, min: 1 },
+                { name: 'minGuests', type: 'number', required: true, min: 1, validate: wholeNumber },
+                { name: 'maxGuests', type: 'number', required: true, min: 1, validate: wholeNumber },
               ],
             },
             priceTiersField,
@@ -147,6 +148,7 @@ export const Packages: CollectionConfig = {
                           label: 'Surcharge / plate (₹)',
                           type: 'number',
                           min: 0,
+                          validate: wholeNumber,
                           admin: { description: "Empty = dish's default.", condition: (_, s) => s?.premium !== 'standard' },
                         },
                         {
@@ -185,6 +187,7 @@ export const Packages: CollectionConfig = {
                       label: 'Price override (₹)',
                       type: 'number',
                       min: 0,
+                      validate: wholeNumber,
                       admin: { description: "Empty = add-on's standard price." },
                     },
                   ],

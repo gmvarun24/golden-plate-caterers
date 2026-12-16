@@ -21,7 +21,7 @@ export async function SiteHeader() {
     // shows the page through it when the header is translucent. Frosted glass from lg up only.
     <header className="sticky top-0 z-(--z-header) border-b border-border/70 bg-bg pt-[env(safe-area-inset-top)] lg:bg-bg/95 lg:backdrop-blur-md lg:supports-[backdrop-filter]:bg-bg/80">
       <div className="container-wide flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
-        <NextLink href="/" aria-label={`${brand.name} — home`} className="shrink-0 rounded-sm">
+        <NextLink href="/" aria-label={`${brand.name} — home`} data-cursor-label="Namaskara · Go home" className="shrink-0 rounded-sm">
           <Logo className="hidden h-12 sm:inline-block xl:h-14" title={brand.name} />
           <span className="flex items-center gap-2 sm:hidden">
             <LogoMark className="size-11" />
@@ -41,13 +41,12 @@ export async function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1 max-lg:-mr-3 sm:gap-2">
           <ThemeToggle />
           <a
             href={telHref(brand.contact.phone)}
             aria-label={`Call ${brand.contact.phone}`}
             data-analytics="call_click"
-            data-cursor="magnetic"
             className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'hidden md:inline-flex')}
           >
             <PhoneIcon />

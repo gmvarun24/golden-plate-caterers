@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { validatePriceTiers } from '@/fields/price-tiers'
 import { priceRange, pricePerPlateFor, sortedTiers, tierFor } from '@/lib/pricing/tiers'
 
 const tiers = [
@@ -28,5 +29,13 @@ describe('tier helpers', () => {
 
   it('sorts tiers by guest count', () => {
     expect(sortedTiers(tiers).map((t) => t.minGuests)).toEqual([50, 150, 300])
+  })
+})
+
+describe('validatePriceTiers whole numbers', () => {
+  it('rejects decimal prices and guest counts', () => {
+    expect(validatePriceTiers([{ minGuests: 10, maxGuests: 99, pricePerPlate: 220.5 }], 10, 99)).toMatch(/whole numbers/)
+    expect(validatePriceTiers([{ minGuests: 10, maxGuests: 99.5, pricePerPlate: 220 }], 10, 99.5)).toMatch(/whole numbers/)
+    expect(validatePriceTiers([{ minGuests: 10, maxGuests: 99, pricePerPlate: 220 }], 10, 99)).toBeNull()
   })
 })

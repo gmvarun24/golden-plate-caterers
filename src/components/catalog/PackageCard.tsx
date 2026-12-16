@@ -54,7 +54,7 @@ export function PackageCard({ pkg, guests, priority, headingLevel = 'h3' }: Prop
               {pkg.title}
             </NextLink>
           </Heading>
-          <CardDescription className="line-clamp-3">{pkg.shortDescription}</CardDescription>
+          <CardDescription className="line-clamp-3 max-sm:line-clamp-2">{pkg.shortDescription}</CardDescription>
         </CardBody>
         <CardFooter>
           <div className="flex flex-col">

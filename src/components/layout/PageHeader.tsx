@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 export function PageHeader({ eyebrow, title, lead }: { eyebrow: string; title: ReactNode; lead?: ReactNode }) {
   return (
     <header className="flex max-w-3xl flex-col gap-4">
-      <p className="eyebrow text-accent">{eyebrow}</p>
+      <p className="eyebrow text-accent max-md:hidden">{eyebrow}</p>
       <h1 className="text-5xl leading-tight tracking-display text-balance">{title}</h1>
       {lead && <p className="text-lg text-text-muted">{lead}</p>}
     </header>

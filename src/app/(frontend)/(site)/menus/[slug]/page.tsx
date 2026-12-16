@@ -158,7 +158,7 @@ export default async function PackagePage({ params }: Props) {
 
       <section id="customise" aria-labelledby="customise-title" className="container-wide scroll-mt-20 pt-(--spacing-section)">
         <div className="mb-10 flex max-w-2xl flex-col gap-3">
-          <p className="eyebrow text-accent">Customise</p>
+          <p className="eyebrow text-accent max-md:hidden">Customise</p>
           <h2 id="customise-title" className="text-4xl leading-[1.05] tracking-display">
             Make it <em className="text-accent-display italic">yours</em>
           </h2>

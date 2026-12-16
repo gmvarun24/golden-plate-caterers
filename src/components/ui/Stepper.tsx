@@ -107,7 +107,6 @@ export function Stepper({
         onChange={(e) => setDraft(e.target.value.replace(/[^\d]/g, ''))}
         onBlur={() => commit(Number(draft))}
         onKeyDown={onKeyDown}
-        data-cursor="text"
         className="w-20 bg-transparent text-center text-lg font-medium text-text tabular outline-none"
       />
       <button

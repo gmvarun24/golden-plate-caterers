@@ -50,8 +50,6 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
     /** Render the child element (e.g. a Next <Link>) with button styles. */
     asChild?: boolean
     loading?: boolean
-    /** Custom cursor state (Phase 5): "magnetic", "view", "customise" … */
-    cursor?: string
   }
 
 export function Button({
@@ -60,7 +58,6 @@ export function Button({
   size,
   asChild = false,
   loading = false,
-  cursor,
   disabled,
   children,
   type,
@@ -70,7 +67,6 @@ export function Button({
   return (
     <Comp
       className={cn(buttonVariants({ variant, size }), className)}
-      data-cursor={cursor ?? (variant === 'primary' || variant === undefined ? 'magnetic' : undefined)}
       {...(asChild ? {} : { type: type ?? 'button', disabled: disabled || loading })}
       aria-busy={loading || undefined}
       {...props}

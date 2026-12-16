@@ -27,14 +27,13 @@ function useFieldProps<T extends { id?: string; 'aria-describedby'?: string; req
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   const fieldProps = useFieldProps(props)
-  return <input data-cursor="text" className={cn(controlClass, 'h-12', className)} {...props} {...fieldProps} />
+  return <input className={cn(controlClass, 'h-12', className)} {...props} {...fieldProps} />
 }
 
 export function Textarea({ className, rows = 4, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   const fieldProps = useFieldProps(props)
   return (
     <textarea
-      data-cursor="text"
       rows={rows}
       className={cn(controlClass, 'min-h-28 resize-y py-3', className)}
       {...props}
@@ -60,7 +59,6 @@ export function PhoneInput({ className, ...props }: Omit<InputHTMLAttributes<HTM
         autoComplete="tel-national"
         placeholder="98765 43210"
         maxLength={14}
-        data-cursor="text"
         className={cn(controlClass, 'h-12 rounded-l-none tabular')}
         {...props}
         {...fieldProps}

@@ -19,7 +19,6 @@ type RadioCardProps = Omit<ComponentProps<typeof RadioGroup.Item>, 'children' | 
 export function RadioCard({ title, description, meta, className, ...props }: RadioCardProps) {
   return (
     <RadioGroup.Item
-      data-cursor="pointer"
       className={cn(
         'group flex w-full items-start gap-4 rounded-md border border-border bg-surface p-4 text-left',
         'transition-[border-color,box-shadow,background-color] duration-(--duration-base) ease-standard',

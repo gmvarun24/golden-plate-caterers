@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { isAdmin } from '@/access/roles'
 import { ADDON_CATEGORIES } from '@/lib/catalog/constants'
+import { wholeNumber } from '@/fields/whole-number'
 import { catalogHooks } from '@/hooks/revalidate'
 
 export const AddOns: CollectionConfig = {
@@ -33,7 +34,7 @@ export const AddOns: CollectionConfig = {
             { value: 'flat', label: 'Flat (per event)' },
           ],
         },
-        { name: 'price', label: 'Price (₹)', type: 'number', required: true, min: 0 },
+        { name: 'price', label: 'Price (₹)', type: 'number', required: true, min: 0, validate: wholeNumber },
         { name: 'category', type: 'select', required: true, defaultValue: 'other', options: [...ADDON_CATEGORIES] },
       ],
     },

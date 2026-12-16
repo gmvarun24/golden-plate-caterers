@@ -46,21 +46,21 @@ export function CheckboxCard({ title, description, meta, media, className, id, .
   return (
     <label
       htmlFor={cbId}
-      data-cursor="pointer"
       className={cn(
         'group relative flex cursor-pointer items-start gap-4 rounded-md border border-border bg-surface p-4',
         'transition-[border-color,box-shadow,background-color] duration-(--duration-base) ease-standard',
         'hover:border-border-accent has-[[data-state=checked]]:border-accent-fill has-[[data-state=checked]]:bg-accent-soft/40 has-[[data-state=checked]]:shadow-md',
         'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus-ring',
         'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-55',
+        'max-sm:gap-3 max-sm:p-3 max-sm:has-[:disabled]:py-2.5',
         className,
       )}
     >
       <Checkbox id={cbId} className="mt-0.5 focus-visible:outline-none" {...props} />
-      {media}
+      {media && <span className="contents max-sm:group-has-[:disabled]:hidden">{media}</span>}
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="font-medium text-text">{title}</span>
-        {description && <span className="text-sm text-text-muted">{description}</span>}
+        {description && <span className="text-sm text-text-muted max-sm:group-has-[:disabled]:hidden">{description}</span>}
       </span>
       {meta && <span className="shrink-0 text-sm font-medium text-text tabular">{meta}</span>}
     </label>

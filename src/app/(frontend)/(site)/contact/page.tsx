@@ -30,15 +30,15 @@ export default async function ContactPage({ searchParams }: Props) {
     { icon: WhatsAppIcon, label: 'WhatsApp', value: 'Chat with our team', href: whatsappHref(brand.contact.whatsapp, message), analytics: 'whatsapp_click', external: true },
   ]
   const cardClass =
-    'group flex h-full w-full flex-col gap-4 rounded-md border border-border bg-surface p-6 text-left shadow-sm transition-[border-color,transform] duration-(--duration-base) ease-out-expo hover:-translate-y-0.5 hover:border-border-accent'
+    'group flex h-full w-full flex-col gap-4 rounded-md border border-border bg-surface p-6 text-left shadow-sm max-sm:items-center max-sm:gap-2 max-sm:p-3 max-sm:text-center transition-[border-color,transform] duration-(--duration-base) ease-out-expo hover:-translate-y-0.5 hover:border-border-accent'
   const cardBody = (Icon: typeof MailIcon, label: string, value: string) => (
     <>
       <span className="grid size-12 place-items-center rounded-full border border-accent-fill text-accent">
         <Icon className="size-5" />
       </span>
       <span className="flex flex-col gap-1">
-        <span className="text-sm text-text-muted">{label}</span>
-        <span className="font-medium break-words group-hover:text-accent">{value}</span>
+        <span className="text-sm text-text-muted max-sm:text-text">{label}</span>
+        <span className="font-medium break-words group-hover:text-accent max-sm:sr-only">{value}</span>
       </span>
     </>
   )
@@ -64,7 +64,7 @@ export default async function ContactPage({ searchParams }: Props) {
             )
           }
         />
-        <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+        <ul className="grid gap-4 max-sm:grid-cols-3 max-sm:gap-2 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
           {channels.map(({ icon: Icon, label, value, href, analytics, external }) => (
             <li key={label}>
               <a

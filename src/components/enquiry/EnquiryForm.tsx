@@ -176,7 +176,7 @@ export function EnquiryForm({ occasions, defaults, selection, lockedGuests, onSu
       <Button type="submit" size="lg" loading={isPending} className="w-full sm:w-auto sm:self-start">
         {submitLabel}
       </Button>
-      <p className="text-sm text-text-muted">No payment is taken online. We’ll call you to confirm everything.</p>
+      <p className="text-sm text-text-muted">No payment is taken online. We’ll chat or call to confirm everything.</p>
     </form>
   )
 }
